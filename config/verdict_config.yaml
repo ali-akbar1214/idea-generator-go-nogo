@@ -3,7 +3,7 @@ rubrics_version: r1
 profile_weights_version: w1
 
 thresholds:
-  T_go: 70.0
+  T_go: 72.0
   T_no: 50.0
   floor: 1.5
   min_confidence: 0.5
