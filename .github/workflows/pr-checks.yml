@@ -1,0 +1,39 @@
+name: pr-checks
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: mypy config services jobs
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [gateway, ui, verdict, tools, kb, agentops]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f services/${{ matrix.service }}/Dockerfile -t ${{ matrix.service }}:${{ github.sha }} .
+      - uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: "${{ matrix.service }}:${{ github.sha }}"
+          exit-code: "1"
+          severity: "CRITICAL"
+
+  k8s-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
+      - run: kubectl apply --dry-run=client -f k8s/

@@ -1,0 +1,17 @@
+dimension: learning
+version: 1
+scale: 0-5
+anchors:
+  5: "Directly teaches target skills and produces a strong CV/portfolio artifact."
+  4: "Strong skill growth aligned with student interests."
+  3: "Moderate learning value; some overlap with target skills."
+  2: "Mostly repetitive work with limited new technical depth."
+  1: "Minimal learning or portfolio value."
+  0: "No alignment with student's learning goals."
+features: [new_skills_count, interest_overlap, portfolio_artifact_potential]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Teaches K8s, RAG, and LoRA fine-tuning matching student goals."
+    expected: { score: 5, evidence_ids: ["card_050#c0"] }
+  - input: "Simple static CRUD form with no new skills."
+    expected: { score: 1, evidence_ids: ["card_051#c0"] }

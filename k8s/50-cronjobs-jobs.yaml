@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scout-hn
+  namespace: idea-validator
+spec:
+  schedule: "0 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: scouts
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: scout
+              image: registry/scouts:PLACEHOLDER
+              args: ["python", "-m", "services.scouts.src.cli", "--source", "hn"]
+              env:
+                - name: TOOLS_URL
+                  value: "http://tools:8000"
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eval-job
+  namespace: idea-validator
+spec:
+  template:
+    metadata:
+      labels:
+        app: evaluation
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: evaluation
+          image: registry/gateway:PLACEHOLDER
+          command: ["pytest", "eval/retrieval", "-q"]

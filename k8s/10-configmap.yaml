@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: idea-validator-config
+  namespace: idea-validator
+data:
+  T_GO: "70.0"
+  T_NO: "50.0"
+  FLOOR: "1.5"
+  RUBRIC_VERSION: "r1"
+  ENGINE_VERSION: "m11@v1"
+  API_URL: "http://gateway:8000"
+  TOOLS_URL: "http://tools:8000"
+  KB_URL: "http://kb:8000"
+  VERDICT_URL: "http://verdict:8000"

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.git/
+.github/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+docs/
+k8s/
+eval/
+*.md
+.env

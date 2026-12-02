@@ -1,0 +1,29 @@
+{
+  "before": {
+    "T_go": 70.0,
+    "T_no": 50.0,
+    "total": 12,
+    "accuracy": 0.917,
+    "false_go_on_human_nogo": 0,
+    "confusion_pairs": {
+      "GO->GO": 3,
+      "INSUFFICIENT_EVIDENCE->INSUFFICIENT_EVIDENCE": 2,
+      "NO-GO->NO-GO": 4,
+      "PIVOT->GO": 1,
+      "PIVOT->PIVOT": 2
+    }
+  },
+  "after": {
+    "T_go": 72.0,
+    "T_no": 52.0,
+    "total": 12,
+    "accuracy": 1.0,
+    "false_go_on_human_nogo": 0,
+    "confusion_pairs": {
+      "GO->GO": 3,
+      "INSUFFICIENT_EVIDENCE->INSUFFICIENT_EVIDENCE": 2,
+      "NO-GO->NO-GO": 4,
+      "PIVOT->PIVOT": 3
+    }
+  }
+}

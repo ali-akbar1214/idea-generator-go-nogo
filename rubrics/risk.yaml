@@ -1,0 +1,17 @@
+dimension: risk
+version: 1
+scale: 0-5 # higher means lower risk (better for student)
+anchors:
+  5: "No legal, privacy, safety, or platform-dependency concerns."
+  4: "Minor API rate-limit or terms-of-service considerations."
+  3: "Manageable platform dependency or PII handling requirement."
+  2: "Significant scraping/ToS, copyright, or compliance risk."
+  1: "High regulatory/safety risk or single-platform ban risk."
+  0: "Clear legal, privacy, or safety blocker."
+features: [has_pii, platform_dependency_count, tos_risk_flag]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Uses official public APIs with no PII."
+    expected: { score: 5, evidence_ids: ["card_040#c0"] }
+  - input: "Requires bypassing auth or storing medical PII without consent."
+    expected: { score: 0, evidence_ids: ["card_041#c0"] }

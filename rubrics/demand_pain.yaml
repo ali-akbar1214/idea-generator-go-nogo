@@ -1,0 +1,17 @@
+dimension: demand_pain
+version: 1
+scale: 0-5
+anchors:
+  5: "Five or more independent sources on 2+ platforms show the same recurring problem, with growth in the last 6 months."
+  4: "Four independent sources on 2+ platforms show a clear recurring problem."
+  3: "Two or three sources show the problem, with no clear growth."
+  2: "Two weak or indirect mentions of the problem."
+  1: "A single weak or old mention."
+  0: "No evidence of the problem."
+features: [n_sources, n_platforms, complaint_count, trend_growth]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "5 HN/Reddit threads complaining about slow CI log triage."
+    expected: { score: 5, evidence_ids: ["card_001#c0", "card_002#c1"] }
+  - input: "No user complaints found."
+    expected: { score: 0, evidence_ids: [] }

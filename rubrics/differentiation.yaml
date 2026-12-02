@@ -1,0 +1,17 @@
+dimension: differentiation
+version: 1
+scale: 0-5
+anchors:
+  5: "Clear, validated gap that no existing product addresses."
+  4: "Strong workflow or target-user differentiation backed by user complaints."
+  3: "Meaningful niche focus or integration advantage."
+  2: "Minor UX or pricing tweak over existing tools."
+  1: "Mostly cosmetic difference from an existing product."
+  0: "Exact clone of an existing product for the same user."
+features: [missing_feature_count, gap_evidence_count, overlap_similarity]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Existing tools lack offline-first local K8s support requested in 4 issues."
+    expected: { score: 4, evidence_ids: ["card_020#c1"] }
+  - input: "Identical to existing SaaS."
+    expected: { score: 0, evidence_ids: ["card_021#c0"] }

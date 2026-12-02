@@ -1,0 +1,22 @@
+[
+  {"query": "CI log triage flaky tests", "expected_niche": "devtools"},
+  {"query": "interactive CS lab grading", "expected_niche": "edtech"},
+  {"query": "freelance invoice tax categorization", "expected_niche": "fintech"},
+  {"query": "medication adherence symptom tracking", "expected_niche": "healthtech"},
+  {"query": "LLM prompt regression cost observability", "expected_niche": "ai-ops"},
+  {"query": "Kubernetes NetworkPolicy RBAC drift", "expected_niche": "security"},
+  {"query": "meeting action item issue tracker", "expected_niche": "productivity"},
+  {"query": "Shopify return reason clustering", "expected_niche": "ecommerce"},
+  {"query": "solar ROI utility tariff analyzer", "expected_niche": "climate"},
+  {"query": "SaaS terms of service privacy diffing", "expected_niche": "legaltech"},
+  {"query": "DevtoolsHelper-0000", "expected_niche": "devtools"},
+  {"query": "EdtechHelper-0001", "expected_niche": "edtech"},
+  {"query": "FintechHelper-0002", "expected_niche": "fintech"},
+  {"query": "HealthtechHelper-0003", "expected_niche": "healthtech"},
+  {"query": "Ai-OpsHelper-0004", "expected_niche": "ai-ops"},
+  {"query": "SecurityHelper-0005", "expected_niche": "security"},
+  {"query": "ProductivityHelper-0006", "expected_niche": "productivity"},
+  {"query": "EcommerceHelper-0007", "expected_niche": "ecommerce"},
+  {"query": "ClimateHelper-0008", "expected_niche": "climate"},
+  {"query": "LegaltechHelper-0009", "expected_niche": "legaltech"}
+]

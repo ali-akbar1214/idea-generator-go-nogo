@@ -1,0 +1,22 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [
+  "services/verdict/tests",
+  "services/tools/tests",
+  "services/scouts/tests",
+  "services/storage/tests",
+  "services/agentops/tests",
+  "services/gateway/tests",
+  "services/ui/tests",
+  "eval/retrieval",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "."
+explicit_package_bases = true

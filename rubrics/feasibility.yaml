@@ -1,0 +1,17 @@
+dimension: feasibility
+version: 1
+scale: 0-5
+anchors:
+  5: "Fits student's hours, skills, and compute with >30% time margin."
+  4: "Fits student's hours, skills, and compute with comfortable margin."
+  3: "Tightly fits available hours; requires learning 1 new tool."
+  2: "Stretches hours or compute; significant skill gap."
+  1: "Unlikely to finish within available hours/compute."
+  0: "Impossible within student's hours, team size, or compute."
+features: [estimated_hours, available_hours, skill_overlap_ratio, compute_fit]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Estimated 90h vs 180h available; matches Python + React."
+    expected: { score: 5, evidence_ids: ["card_030#c0"] }
+  - input: "Requires 500h and multi-GPU cluster vs 80h laptop-only."
+    expected: { score: 0, evidence_ids: ["card_031#c0"] }

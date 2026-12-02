@@ -1,0 +1,17 @@
+dimension: competition
+version: 1
+scale: 0-5 # higher means fewer/weaker competitors (better for student)
+anchors:
+  5: "No direct competitors or only abandoned/unmaintained tools."
+  4: "1-2 small niche competitors with clear gaps."
+  3: "Moderate competition with several indirect alternatives."
+  2: "Crowded space with established open-source or SaaS players."
+  1: "Dominated by well-funded incumbents with high switching costs."
+  0: "Saturated commodity market with identical free offerings."
+features: [direct_competitor_count, incumbent_funding_max, niche_saturation]
+output_schema: score, confidence, evidence_ids, reason
+examples:
+  - input: "Only 1 archived GitHub repo from 2022 addresses this."
+    expected: { score: 5, evidence_ids: ["card_010#c0"] }
+  - input: "Five funded startups and GitHub native feature do this."
+    expected: { score: 1, evidence_ids: ["card_011#c0"] }
