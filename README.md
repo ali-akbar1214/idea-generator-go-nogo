@@ -36,3 +36,5 @@ An interactive multi-agent system that collects startup ideas, products, and nic
    ```bash
    docker compose up --build
    ```
+
+- Live CI verification PR.
