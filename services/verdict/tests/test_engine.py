@@ -10,6 +10,7 @@ from config.schemas import (
     VerdictRequest,
     WhatIfRequest,
 )
+from services.verdict.src.config import ThresholdsConfig, load_verdict_config
 from services.verdict.src.engine import compute_verdict, compute_whatif
 from services.verdict.src.main import app
 
@@ -97,7 +98,9 @@ def test_worked_example_from_spec() -> None:
         ),
         gate_inputs=_make_gates(sources=5, platforms=2, estimated_hours=100.0),
     )
-    verdict = compute_verdict(req)
+    cfg = load_verdict_config()
+    cfg.thresholds = ThresholdsConfig(T_go=70.0, T_no=50.0, floor=1.5)
+    verdict = compute_verdict(req, config=cfg)
     assert verdict.score == 70.5
     assert verdict.verdict == "GO"
     assert verdict.stability == "BORDERLINE"
@@ -105,7 +108,7 @@ def test_worked_example_from_spec() -> None:
     assert verdict.sensitivity.flipped > 0
 
     # Apply What-If: raise competition from 2.0 to 3.0
-    v2 = compute_whatif(WhatIfRequest(base_request=req, overrides={"competition": 3.0}))
+    v2 = compute_whatif(WhatIfRequest(base_request=req, overrides={"competition": 3.0}), config=cfg)
     assert v2.version == 2
     assert v2.score == 73.5
     assert v2.verdict == "GO"
