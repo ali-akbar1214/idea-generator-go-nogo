@@ -6,8 +6,10 @@ import { TooltipProvider } from "./components/ui/Tooltip";
 import { AuthProvider } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthPage } from "./pages/AuthPage";
+import { LiveRunPage } from "./pages/LiveRunPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { StyleguidePage } from "./pages/StyleguidePage";
+import { ValidatePage } from "./pages/ValidatePage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -71,7 +73,15 @@ export function App() {
                   path="/validate"
                   element={
                     <ProtectedRoute>
-                      <ScheduledRoutePlaceholder title="Validate" />
+                      <ValidatePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/runs/:runId"
+                  element={
+                    <ProtectedRoute>
+                      <LiveRunPage />
                     </ProtectedRoute>
                   }
                 />
