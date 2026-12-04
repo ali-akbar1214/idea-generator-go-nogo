@@ -1,11 +1,13 @@
-import { useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/Tabs";
 import { DriftReportPanel } from "./DriftReportPanel";
 import { MetricsDashboard } from "./MetricsDashboard";
+import { TraceViewer } from "./TraceViewer";
 
 export function OpsPage() {
+  const { runId } = useParams<{ runId?: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
-  const activeTab = searchParams.get("tab") ?? "metrics";
+  const activeTab = runId ? "traces" : (searchParams.get("tab") ?? "metrics");
 
   return (
     <div className="space-y-8">
@@ -38,9 +40,7 @@ export function OpsPage() {
           <MetricsDashboard />
         </TabsContent>
         <TabsContent value="traces">
-          <p className="text-13 text-ink-muted">
-            Loading hierarchical trace viewer...
-          </p>
+          <TraceViewer initialRunId={runId} />
         </TabsContent>
         <TabsContent value="drift">
           <DriftReportPanel />

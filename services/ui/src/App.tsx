@@ -1,16 +1,23 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Suspense, lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
 import { ProtectedRoute } from "./components/layout/ProtectedRoute";
+import { DossierSkeleton } from "./components/ui/Skeleton";
 import { TooltipProvider } from "./components/ui/Tooltip";
 import { AuthProvider } from "./context/AuthContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthPage } from "./pages/AuthPage";
+import { ComparePage } from "./pages/ComparePage";
+import { DiscoverPage } from "./pages/DiscoverPage";
+import { HistoryPage } from "./pages/HistoryPage";
 import { LiveRunPage } from "./pages/LiveRunPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { StyleguidePage } from "./pages/StyleguidePage";
 import { ValidatePage } from "./pages/ValidatePage";
 import { VerdictPage } from "./pages/VerdictPage";
+
+const LazyOpsPage = lazy(() => import("./pages/ops/OpsPage"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,18 +27,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-function ScheduledRoutePlaceholder({ title }: { title: string }) {
-  return (
-    <section className="space-y-3">
-      <span className="eyebrow">Decision Dossier</span>
-      <h1 className="font-serif text-36 font-medium text-ink">{title}</h1>
-      <p className="measure text-14 text-ink-muted">
-        Route active in the incremental build sequence.
-      </p>
-    </section>
-  );
-}
 
 export function App() {
   return (
@@ -66,7 +61,7 @@ export function App() {
                   path="/discover"
                   element={
                     <ProtectedRoute>
-                      <ScheduledRoutePlaceholder title="Discover" />
+                      <DiscoverPage />
                     </ProtectedRoute>
                   }
                 />
@@ -106,7 +101,7 @@ export function App() {
                   path="/history"
                   element={
                     <ProtectedRoute>
-                      <ScheduledRoutePlaceholder title="History" />
+                      <HistoryPage />
                     </ProtectedRoute>
                   }
                 />
@@ -114,7 +109,7 @@ export function App() {
                   path="/compare"
                   element={
                     <ProtectedRoute>
-                      <ScheduledRoutePlaceholder title="Compare" />
+                      <ComparePage />
                     </ProtectedRoute>
                   }
                 />
@@ -122,13 +117,25 @@ export function App() {
                   path="/ops"
                   element={
                     <ProtectedRoute>
-                      <ScheduledRoutePlaceholder title="Ops" />
+                      <Suspense fallback={<DossierSkeleton />}>
+                        <LazyOpsPage />
+                      </Suspense>
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/ops/traces/:runId"
+                  element={
+                    <ProtectedRoute>
+                      <Suspense fallback={<DossierSkeleton />}>
+                        <LazyOpsPage />
+                      </Suspense>
                     </ProtectedRoute>
                   }
                 />
                 <Route
                   path="*"
-                  element={<Navigate to="/profile" replace />}
+                  element={<Navigate to="/discover" replace />}
                 />
               </Routes>
             </BrowserRouter>
