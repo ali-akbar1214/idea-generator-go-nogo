@@ -10,6 +10,7 @@ import { LiveRunPage } from "./pages/LiveRunPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { StyleguidePage } from "./pages/StyleguidePage";
 import { ValidatePage } from "./pages/ValidatePage";
+import { VerdictPage } from "./pages/VerdictPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -82,6 +83,22 @@ export function App() {
                   element={
                     <ProtectedRoute>
                       <LiveRunPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/ideas/:ideaId"
+                  element={
+                    <ProtectedRoute>
+                      <VerdictPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/ideas/:ideaId/versions/:version"
+                  element={
+                    <ProtectedRoute>
+                      <VerdictPage />
                     </ProtectedRoute>
                   }
                 />
