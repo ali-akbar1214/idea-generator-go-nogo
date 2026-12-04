@@ -163,7 +163,7 @@ class KnowledgeBase:
             vec_score = cosine_sim(q_vec, ch.vec)
             exact_boost = 0.35 if req.query.lower() in c.name.lower() else 0.0
             hybrid = 0.55 * kw_score + 0.45 * vec_score + exact_boost
-            if hybrid > 0:
+            if (kw_hits > 0 or vec_score >= 0.75) and hybrid > 0:
                 scored.append((hybrid, ch))
 
         scored.sort(key=lambda item: item[0], reverse=True)
