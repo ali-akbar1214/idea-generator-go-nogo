@@ -6,16 +6,17 @@
   <title>Idea Generator with Go / No-Go</title>
   <script src="/config.js"></script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
-    h1, h2 { color: #38bdf8; }
-    .card { background: #1e293b; border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; border: 1px solid #334155; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
-    input, select, button { padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 1000px; margin: 1.5rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
+    h1, h2 { color: #38bdf8; margin-top: 0; }
+    .card { background: #1e293b; border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 0.85rem; border: 1px solid #334155; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.65rem; }
+    input, select, button { padding: 0.5rem 0.7rem; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
     button { background: #0284c7; border-color: #0284c7; cursor: pointer; font-weight: 600; }
     button:hover { background: #0369a1; }
+    button.sec { background: #334155; border-color: #475569; }
     .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
     .GO { background: #16a34a; } .PIVOT { background: #d97706; } .NO-GO { background: #dc2626; } .INSUFFICIENT_EVIDENCE { background: #64748b; }
-    pre { background: #020617; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.82rem; }
+    pre { background: #020617; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; max-height: 220px; }
   </style>
 </head>
 <body>
@@ -36,15 +37,18 @@
   </div>
 
   <div class="card">
-    <h2>2. Discover or Validate (U2, U5)</h2>
+    <h2>2. Discover or Validate (U2, U5, U7, U8, U10)</h2>
     <div class="row">
       <input id="ideaTitle" value="CI Log Triage Copilot" placeholder="Idea title or niche wish" />
       <input id="ideaSummary" value="Diagnose flaky CI logs using RAG" placeholder="Idea summary" />
       <input id="estHours" type="number" value="90" placeholder="Estimated hours" />
     </div>
-    <div style="margin-top:0.75rem; display:flex; gap:0.5rem;">
+    <div style="margin-top:0.75rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
       <button onclick="runDiscover()">Discover Ideas</button>
       <button onclick="runValidate()">Validate Idea</button>
+      <button class="sec" onclick="runWhatIf()">What-If (v2)</button>
+      <button class="sec" onclick="runChallenge()">Challenge Claim</button>
+      <button class="sec" onclick="runInsufficient()">Test Insufficient Evidence</button>
     </div>
   </div>
 
@@ -56,6 +60,7 @@
 
   <script>
     const API = (window.APP_CONFIG && window.APP_CONFIG.apiBaseUrl) || "";
+    let lastIdeaId = null;
     function getProfile() {
       return {
         user_id: "u_demo",
@@ -89,17 +94,52 @@
       });
       renderRun(await res.json());
     }
-    function renderRun(run) {
+    async function runWhatIf() {
+      if (!lastIdeaId) return;
+      const res = await fetch(`${API}/ideas/${lastIdeaId}/whatif`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ overrides: { competition: 5.0 } })
+      });
+      renderVerdict(await res.json(), "What-If Applied (New Version)");
+    }
+    async function runChallenge() {
+      if (!lastIdeaId) return;
+      const res = await fetch(`${API}/ideas/${lastIdeaId}/challenge`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ dimension: "demand_pain", objections_count: 1 })
+      });
+      renderVerdict(await res.json(), "Critic Challenge Applied");
+    }
+    async function runInsufficient() {
+      const res = await fetch(`${API}/validate`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          idea_title: "xyzzy_nonexistent_quantum_banana_999",
+          idea_summary: "xyzzy_nonexistent_quantum_banana_999",
+          estimated_hours: 40,
+          profile: getProfile()
+        })
+      });
+      renderRun(await res.json());
+    }
+    function renderVerdict(v, label) {
+      lastIdeaId = v.idea_id;
       const box = document.getElementById("verdictBox");
+      box.innerHTML = `
+        <p><span class="badge ${v.verdict}">${v.verdict}</span> (${v.stability}) — Version: <b>v${v.version}</b> | Score: <b>${v.score}</b> | Confidence: <b>${v.confidence}</b></p>
+        <p><b>${label || "Gates"}:</b> ${JSON.stringify(v.gates)} ${Object.keys(v.gate_reasons || {}).length ? "| " + JSON.stringify(v.gate_reasons) : ""}</p>
+        <p>Weakest Dimension: <b>${v.weakest_dimension}</b></p>
+      `;
+    }
+    function renderRun(run) {
       const v = (run.verdicts && run.verdicts[0]) || null;
       if (!v) {
-        box.innerHTML = `<p>Status: <b>${run.status}</b> — ${run.message}</p>`;
+        document.getElementById("verdictBox").innerHTML = `<p>Status: <b>${run.status}</b> — ${run.message}</p>`;
       } else {
-        box.innerHTML = `
-          <p><span class="badge ${v.verdict}">${v.verdict}</span> (${v.stability}) — Score: <b>${v.score}</b> | Confidence: <b>${v.confidence}</b></p>
-          <p>Gates: ${JSON.stringify(v.gates)}</p>
-          <p>Weakest Dimension: <b>${v.weakest_dimension}</b></p>
-        `;
+        renderVerdict(v, "Gates");
       }
       document.getElementById("traceLog").textContent = JSON.stringify(run.traces || [], null, 2);
     }
