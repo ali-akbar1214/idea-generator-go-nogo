@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/layout/AppShell";
 import { TooltipProvider } from "./components/ui/Tooltip";
 import { ThemeProvider } from "./context/ThemeContext";
+import { StyleguidePage } from "./pages/StyleguidePage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -12,18 +13,6 @@ const queryClient = new QueryClient({
     },
   },
 });
-
-function PlaceholderView({ title }: { title: string }) {
-  return (
-    <section className="space-y-3">
-      <span className="eyebrow">Decision Dossier</span>
-      <h1 className="font-serif text-36 font-medium text-ink">{title}</h1>
-      <p className="measure text-14 text-ink-muted">
-        View scheduled in the build sequence.
-      </p>
-    </section>
-  );
-}
 
 export function App() {
   return (
@@ -36,7 +25,7 @@ export function App() {
                 path="/styleguide"
                 element={
                   <AppShell>
-                    <PlaceholderView title="Design styleguide" />
+                    <StyleguidePage />
                   </AppShell>
                 }
               />
