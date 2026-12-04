@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { compareIdeas, getIdeaVersions, listIdeas } from "../api/endpoints";
 import { DumbbellChart } from "../components/compare/DumbbellChart";
@@ -17,7 +17,7 @@ export function ComparePage() {
     queryFn: listIdeas,
   });
 
-  const ideas = ideasQuery.data ?? [];
+  const ideas = useMemo(() => ideasQuery.data ?? [], [ideasQuery.data]);
   const paramA = searchParams.get("a") ?? ideas[0]?.idea_id ?? "idea_worked_example";
   const paramB = searchParams.get("b") ?? ideas[1]?.idea_id ?? "idea_pivot";
   const vaParam = searchParams.get("va");
