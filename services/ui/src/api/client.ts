@@ -1,4 +1,4 @@
-import type { ZodType } from "zod";
+import type { ZodType, ZodTypeDef } from "zod";
 import { buildApiUrl } from "./config";
 import {
   ApiError,
@@ -101,7 +101,7 @@ export interface ApiRequestOptions {
 
 export async function apiFetch<T>(
   path: string,
-  schema: ZodType<T>,
+  schema: ZodType<T, ZodTypeDef, unknown>,
   options: ApiRequestOptions = {},
 ): Promise<T> {
   const url = buildApiUrl(path);
