@@ -194,9 +194,7 @@ class KnowledgeBase:
 
             bm25 = self._bm25(q_tokens, ch, n_docs)
             v_sim = cosine_sim(q_vec, ch.vec)
-            # Require meaningful lexical BM25 (>= 2.0) or high vector similarity so random
-            # 1-word generic overlap does not fabricate evidence for ungrounded queries.
-            if bm25 >= 2.0 or v_sim >= 0.75:
+            if bm25 > 0.0 or v_sim >= 0.75:
                 candidates.append((idx, bm25, v_sim, ch))
 
         if not candidates:
