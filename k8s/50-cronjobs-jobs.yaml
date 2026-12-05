@@ -13,27 +13,41 @@ spec:
             app: scouts
         spec:
           restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
           containers:
             - name: scout
-              image: registry/scouts:PLACEHOLDER
+              image: registry/scouts:ab29df6
+              imagePullPolicy: IfNotPresent
               args: ["python", "-m", "services.scouts.src.cli", "--source", "hn"]
               env:
                 - name: TOOLS_URL
                   value: "http://tools:8000"
 ---
 apiVersion: batch/v1
-kind: Job
+kind: CronJob
 metadata:
-  name: eval-job
+  name: ingestion-refresh
   namespace: idea-validator
 spec:
-  template:
-    metadata:
-      labels:
-        app: evaluation
+  schedule: "30 */12 * * *"
+  jobTemplate:
     spec:
-      restartPolicy: Never
-      containers:
-        - name: evaluation
-          image: registry/gateway:PLACEHOLDER
-          command: ["pytest", "eval/retrieval", "-q"]
+      template:
+        metadata:
+          labels:
+            app: ingestion
+        spec:
+          restartPolicy: OnFailure
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+          containers:
+            - name: ingestion
+              image: registry/gateway:ab29df6
+              imagePullPolicy: IfNotPresent
+              command: ["python", "-m", "jobs.ingestion.fetch_real_corpus"]
+              env:
+                - name: TOOLS_URL
+                  value: "http://tools:8000"

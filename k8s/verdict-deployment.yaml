@@ -20,9 +20,11 @@ spec:
     spec:
       securityContext:
         runAsNonRoot: true
+        runAsUser: 1000
       containers:
         - name: verdict
-          image: registry/verdict:PLACEHOLDER
+          image: registry/verdict:ab29df6
+          imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
           readinessProbe:
