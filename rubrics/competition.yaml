@@ -1,6 +1,6 @@
 dimension: competition
-version: 1
-scale: 0-5 # higher means fewer/weaker competitors (better for student)
+version: 2
+scale: 0-5
 anchors:
   5: "No direct competitors or only abandoned/unmaintained tools."
   4: "1-2 small niche competitors with clear gaps."
@@ -11,7 +11,15 @@ anchors:
 features: [direct_competitor_count, incumbent_funding_max, niche_saturation]
 output_schema: score, confidence, evidence_ids, reason
 examples:
-  - input: "Only 1 archived GitHub repo from 2022 addresses this."
-    expected: { score: 5, evidence_ids: ["card_010#c0"] }
-  - input: "Five funded startups and GitHub native feature do this."
-    expected: { score: 1, evidence_ids: ["card_011#c0"] }
+  - input: "Only 1 unmaintained GitHub repo from 2021 addresses this niche."
+    expected: { score: 5, evidence_ids: ["gh_1102#c0"] }
+  - input: "2 indie tools exist without Kubernetes NetworkPolicy support."
+    expected: { score: 4, evidence_ids: ["hn_41500#c0"] }
+  - input: "4 indirect open-source scripts partially solve adjacent workflows."
+    expected: { score: 3, evidence_ids: ["gh_3100#c0"] }
+  - input: "10+ active SaaS products compete for generic team chat."
+    expected: { score: 2, evidence_ids: ["yc_0412#c0"] }
+  - input: "Datadog, Grafana Cloud, and New Relic dominate general APM."
+    expected: { score: 1, evidence_ids: ["yc_0108#c0"] }
+  - input: "Built natively for free into VS Code, GitHub, and every browser."
+    expected: { score: 0, evidence_ids: ["gh_0009#c0"] }

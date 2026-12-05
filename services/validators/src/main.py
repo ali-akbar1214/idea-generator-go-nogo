@@ -1,13 +1,14 @@
 from __future__ import annotations
 
+import os
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any
 
+import httpx
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from config.schemas import DimensionName, DimensionScore, EvidenceItem, StudentProfile
-from services.scorer.src.main import ScoreRequest, score_dimension
+from services.scorer.src.main import ScoreRequest, ScoreResponse, score_dimension
 
 
 class ValidateScoresRequest(BaseModel):
@@ -15,8 +16,8 @@ class ValidateScoresRequest(BaseModel):
     idea_summary: str
     profile: StudentProfile
     evidence: list[EvidenceItem] = Field(default_factory=list)
-    computed_features: dict[str, Any] = Field(default_factory=dict)
-    rubric_version: str = "1"
+    computed_features: dict[str, float | int | str | bool] = Field(default_factory=dict)
+    rubric_version: str = "2"
 
 
 class ValidateScoresResponse(BaseModel):
@@ -25,22 +26,30 @@ class ValidateScoresResponse(BaseModel):
 
 
 def _score_one(dim: DimensionName, req: ValidateScoresRequest) -> tuple[DimensionScore, bool]:
-    res = score_dimension(
-        ScoreRequest(
-            dimension=dim,
-            rubric_version=req.rubric_version,
-            idea_title=req.idea_title,
-            idea_summary=req.idea_summary,
-            profile=req.profile,
-            evidence=req.evidence,
-            features=req.computed_features,
-        )
+    sreq = ScoreRequest(
+        dimension=dim,
+        rubric_version=req.rubric_version,
+        idea_title=req.idea_title,
+        idea_summary=req.idea_summary,
+        profile=req.profile,
+        evidence=req.evidence,
+        features=req.computed_features,
     )
+    scorer_url = os.getenv("SCORER_URL", "").strip()
+    if scorer_url:
+        try:
+            r = httpx.post(f"{scorer_url}/score", json=sreq.model_dump(), timeout=15.0)
+            r.raise_for_status()
+            parsed = ScoreResponse.model_validate(r.json())
+            return parsed.dimension_score, parsed.fallback_used
+        except httpx.HTTPError:
+            pass
+    res = score_dimension(sreq)
     return res.dimension_score, res.fallback_used
 
 
 def run_parallel_scorers(req: ValidateScoresRequest) -> ValidateScoresResponse:
-    """Run the 4 validation scorer groups in parallel."""
+    """Run the validation scorers in parallel across M10."""
     dimensions: list[DimensionName] = [
         "demand_pain",
         "competition",
@@ -61,7 +70,7 @@ def run_parallel_scorers(req: ValidateScoresRequest) -> ValidateScoresResponse:
     return ValidateScoresResponse(scores=scores, fallbacks_used=fallbacks)
 
 
-app = FastAPI(title="M9 Validation Agents", version="1.0.0")
+app = FastAPI(title="M9 Validation Agents", version="2.0.0")
 
 
 @app.get("/health")

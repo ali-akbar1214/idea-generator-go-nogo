@@ -5,6 +5,7 @@ import math
 import re
 from collections import Counter
 from datetime import UTC, datetime
+from pathlib import Path
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
@@ -12,24 +13,26 @@ from pydantic import BaseModel, Field
 from config.schemas import EvidenceItem, IdeaCard
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
+DEFAULT_SNAPSHOT = Path(__file__).resolve().parents[3] / "data" / "cards_snapshot.jsonl"
 
 
 def tokenize(text: str) -> list[str]:
     return TOKEN_RE.findall(text.lower())
 
 
-def hashed_vector(text: str, dims: int = 128) -> list[float]:
-    """Deterministic lightweight embedding vector (char-3gram + token hashing)."""
+def hashed_vector(text: str, dims: int = 256) -> list[float]:
+    """Sublinear TF + char-3gram dense projection vector for semantic similarity."""
     vec = [0.0] * dims
-    tokens = tokenize(text)
-    for tok in tokens:
+    counts = Counter(tokenize(text))
+    for tok, tf in counts.items():
+        w = 1.0 + math.log(tf)
         idx = int(hashlib.md5(tok.encode("utf-8")).hexdigest(), 16) % dims
-        vec[idx] += 1.0
+        vec[idx] += w
         if len(tok) >= 3:
             for i in range(len(tok) - 2):
                 gram = tok[i : i + 3]
                 gidx = int(hashlib.md5(gram.encode("utf-8")).hexdigest(), 16) % dims
-                vec[gidx] += 0.5
+                vec[gidx] += 0.35 * w
     norm = math.sqrt(sum(v * v for v in vec))
     if norm > 0:
         vec = [v / norm for v in vec]
@@ -40,9 +43,9 @@ def cosine_sim(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b, strict=False))
 
 
-def chunk_card(card: IdeaCard, max_chars: int = 240) -> list[tuple[str, str]]:
+def chunk_card(card: IdeaCard, max_chars: int = 280) -> list[tuple[str, str]]:
     """Split card text into chunks while preserving card_id in evidence_id."""
-    full_text = f"{card.name}. {card.summary}. {card.problem}. {card.text}".strip()
+    full_text = f"{card.name}. {card.summary}. {card.problem}".strip()
     words = full_text.split()
     chunks: list[tuple[str, str]] = []
     cur: list[str] = []
@@ -107,17 +110,29 @@ class _IndexedChunk:
         self.evidence_id = evidence_id
         self.card = card
         self.quote = quote
-        self.tokens = Counter(tokenize(f"{card.name} {' '.join(card.niche_tags)} {quote}"))
-        self.vec = hashed_vector(f"{card.name} {quote}")
+        doc_text = f"{card.name} {' '.join(card.niche_tags)} {quote}"
+        toks = tokenize(doc_text)
+        self.tokens = Counter(toks)
+        self.doc_len = max(1, len(toks))
+        self.vec = hashed_vector(doc_text)
 
 
 class KnowledgeBase:
-    """In-memory + hybrid-retrieval Knowledge Base (vector + keyword + rerank)."""
+    """Hybrid Knowledge Base: Okapi BM25 + Vector Cosine + Reciprocal Rank Fusion + Reranking."""
 
-    def __init__(self) -> None:
+    def __init__(self, auto_load_snapshot: bool = False) -> None:
         self.cards: dict[str, IdeaCard] = {}
         self.url_index: set[str] = set()
         self.chunks: list[_IndexedChunk] = []
+        self.df: Counter[str] = Counter()
+        self.avg_dl: float = 1.0
+        if auto_load_snapshot and DEFAULT_SNAPSHOT.exists():
+            cards = [
+                IdeaCard.model_validate_json(ln)
+                for ln in DEFAULT_SNAPSHOT.read_text(encoding="utf-8").splitlines()
+                if ln.strip()
+            ]
+            self.upsert_cards(cards)
 
     def upsert_cards(self, cards: list[IdeaCard]) -> IngestResponse:
         added = 0
@@ -131,8 +146,13 @@ class KnowledgeBase:
             if norm_url:
                 self.url_index.add(norm_url)
             for ev_id, quote in chunk_card(card):
-                self.chunks.append(_IndexedChunk(ev_id, card, quote))
+                ch = _IndexedChunk(ev_id, card, quote)
+                self.chunks.append(ch)
+                for term in ch.tokens:
+                    self.df[term] += 1
             added += 1
+        if self.chunks:
+            self.avg_dl = sum(c.doc_len for c in self.chunks) / len(self.chunks)
         return IngestResponse(
             added=added,
             dropped_duplicates=dropped,
@@ -140,13 +160,28 @@ class KnowledgeBase:
             total_chunks=len(self.chunks),
         )
 
+    def _bm25(self, q_tokens: list[str], ch: _IndexedChunk, n_docs: int) -> float:
+        k1 = 1.5
+        b = 0.75
+        score = 0.0
+        for t in q_tokens:
+            tf = ch.tokens.get(t, 0)
+            if tf == 0:
+                continue
+            df = self.df.get(t, 0)
+            idf = math.log(1.0 + (n_docs - df + 0.5) / (df + 0.5))
+            denom = tf + k1 * (1.0 - b + b * (ch.doc_len / max(1.0, self.avg_dl)))
+            score += idf * (tf * (k1 + 1.0)) / denom
+        return score
+
     def search(self, req: SearchRequest) -> SearchResponse:
         q_tokens = tokenize(req.query)
         q_vec = hashed_vector(req.query)
         now_iso = datetime.now(UTC).isoformat()
+        n_docs = max(1, len(self.chunks))
 
-        scored: list[tuple[float, _IndexedChunk]] = []
-        for ch in self.chunks:
+        candidates: list[tuple[int, float, float, _IndexedChunk]] = []
+        for idx, ch in enumerate(self.chunks):
             c = ch.card
             if req.source and c.source != req.source:
                 continue
@@ -157,19 +192,35 @@ class KnowledgeBase:
             if req.date_to and c.published_at > req.date_to:
                 continue
 
-            # Hybrid score: keyword overlap + cosine similarity + exact phrase/name boost
-            kw_hits = sum(min(2, ch.tokens[t]) for t in q_tokens)
-            kw_score = kw_hits / max(1, len(q_tokens))
-            vec_score = cosine_sim(q_vec, ch.vec)
-            exact_boost = 0.35 if req.query.lower() in c.name.lower() else 0.0
-            hybrid = 0.55 * kw_score + 0.45 * vec_score + exact_boost
-            if (kw_hits > 0 or vec_score >= 0.75) and hybrid > 0:
-                scored.append((hybrid, ch))
+            bm25 = self._bm25(q_tokens, ch, n_docs)
+            v_sim = cosine_sim(q_vec, ch.vec)
+            if bm25 > 0.0 or v_sim >= 0.75:
+                candidates.append((idx, bm25, v_sim, ch))
 
-        scored.sort(key=lambda item: item[0], reverse=True)
+        if not candidates:
+            return SearchResponse(query=req.query, total_indexed_cards=len(self.cards), results=[])
+
+        # Stage 1: Reciprocal Rank Fusion (RRF) over BM25 rank and Vector rank
+        by_bm25 = sorted(candidates, key=lambda x: x[1], reverse=True)
+        by_vec = sorted(candidates, key=lambda x: x[2], reverse=True)
+        bm25_rank = {item[0]: r for r, item in enumerate(by_bm25, start=1)}
+        vec_rank = {item[0]: r for r, item in enumerate(by_vec, start=1)}
+
+        # Stage 2: Cross-feature Reranker (RRF + exact title/phrase coverage + niche match)
+        q_lower = req.query.strip().lower()
+        q_set = set(q_tokens)
+        reranked: list[tuple[float, _IndexedChunk]] = []
+        for idx, bm25, v_sim, ch in candidates[:120]:
+            rrf = 1.0 / (60.0 + bm25_rank[idx]) + 1.0 / (60.0 + vec_rank[idx])
+            coverage = len(q_set & set(ch.tokens)) / max(1, len(q_set))
+            title_boost = 0.25 if q_lower in ch.card.name.lower() else 0.0
+            final_score = rrf * 20.0 + 0.35 * coverage + 0.15 * v_sim + title_boost + 0.02 * min(bm25, 10.0)
+            reranked.append((final_score, ch))
+
+        reranked.sort(key=lambda item: item[0], reverse=True)
         seen_cards: set[str] = set()
         results: list[SearchResultItem] = []
-        for score, ch in scored:
+        for score, ch in reranked:
             if ch.card.id in seen_cards:
                 continue
             seen_cards.add(ch.card.id)
@@ -215,8 +266,8 @@ class KnowledgeBase:
         )
 
 
-kb = KnowledgeBase()
-app = FastAPI(title="M6 Knowledge Base (RAG)", version="1.0.0")
+kb = KnowledgeBase(auto_load_snapshot=True)
+app = FastAPI(title="M6 Knowledge Base (RAG)", version="2.0.0")
 
 
 @app.get("/health")

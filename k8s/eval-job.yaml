@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: eval-job
+  namespace: idea-validator
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      labels:
+        app: evaluation
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: evaluation
+          image: registry/gateway:ab29df6
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "eval.verdict.tune_verdict"]

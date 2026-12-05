@@ -27,3 +27,8 @@ eval/results/*.json
 Thumbs.db
 .vscode/
 .idea/
+
+# LoRA adapter: commit config + metrics only; tokenizer is a copy of the base model
+jobs/finetune/output/scorer-lora/tokenizer*.json
+jobs/finetune/output/scorer-lora/chat_template.jinja
+

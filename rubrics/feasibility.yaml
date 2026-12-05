@@ -1,5 +1,5 @@
 dimension: feasibility
-version: 1
+version: 2
 scale: 0-5
 anchors:
   5: "Fits student's hours, skills, and compute with >30% time margin."
@@ -11,7 +11,15 @@ anchors:
 features: [estimated_hours, available_hours, skill_overlap_ratio, compute_fit]
 output_schema: score, confidence, evidence_ids, reason
 examples:
-  - input: "Estimated 90h vs 180h available; matches Python + React."
-    expected: { score: 5, evidence_ids: ["card_030#c0"] }
-  - input: "Requires 500h and multi-GPU cluster vs 80h laptop-only."
-    expected: { score: 0, evidence_ids: ["card_031#c0"] }
+  - input: "Estimated 90h vs 240h available; matches Python, FastAPI, React on laptop."
+    expected: { score: 5, evidence_ids: ["gh_2201#c0"] }
+  - input: "Estimated 150h vs 220h available; matches Python + Docker."
+    expected: { score: 4, evidence_ids: ["gh_2205#c0"] }
+  - input: "Estimated 180h vs 200h available; needs learning Calico CNI."
+    expected: { score: 3, evidence_ids: ["gh_2210#c0"] }
+  - input: "Estimated 195h vs 200h available; requires unfamiliar Rust kernel driver."
+    expected: { score: 2, evidence_ids: ["gh_2290#c0"] }
+  - input: "Estimated 280h vs 120h solo student budget."
+    expected: { score: 1, evidence_ids: ["gh_2300#c0"] }
+  - input: "Requires pretraining a 70B LLM on 64 H100 GPUs vs laptop-only profile."
+    expected: { score: 0, evidence_ids: ["hn_40999#c0"] }

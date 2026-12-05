@@ -1,17 +1,25 @@
 dimension: risk
-version: 1
-scale: 0-5 # higher means lower risk (better for student)
+version: 2
+scale: 0-5
 anchors:
   5: "No legal, privacy, safety, or platform-dependency concerns."
   4: "Minor API rate-limit or terms-of-service considerations."
-  3: "Manageable platform dependency or PII handling requirement."
+  3: "Manageable platform dependency or non-sensitive user data handling."
   2: "Significant scraping/ToS, copyright, or compliance risk."
   1: "High regulatory/safety risk or single-platform ban risk."
   0: "Clear legal, privacy, or safety blocker."
 features: [has_pii, platform_dependency_count, tos_risk_flag]
 output_schema: score, confidence, evidence_ids, reason
 examples:
-  - input: "Uses official public APIs with no PII."
-    expected: { score: 5, evidence_ids: ["card_040#c0"] }
-  - input: "Requires bypassing auth or storing medical PII without consent."
-    expected: { score: 0, evidence_ids: ["card_041#c0"] }
+  - input: "Uses official public REST APIs, respects robots.txt, stores zero PII."
+    expected: { score: 5, evidence_ids: ["gh_1001#c0"] }
+  - input: "Depends on GitHub REST API rate limits, mitigated via caching."
+    expected: { score: 4, evidence_ids: ["gh_1002#c0"] }
+  - input: "Relies on one third-party OAuth provider with documented quotas."
+    expected: { score: 3, evidence_ids: ["yc_0311#c0"] }
+  - input: "Scrapes grey-area HTML pages that frequently change structure."
+    expected: { score: 2, evidence_ids: ["hn_38100#c0"] }
+  - input: "Automates financial trading advice without licensing."
+    expected: { score: 1, evidence_ids: ["yc_0771#c0"] }
+  - input: "Stores unencrypted patient HIPAA medical records and bypasses auth."
+    expected: { score: 0, evidence_ids: ["hn_39991#c0"] }

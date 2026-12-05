@@ -1,0 +1,2212 @@
+{
+  "n_test_examples": 72,
+  "summary": [
+    {
+      "model_name": "Base Qwen2.5-1.5B-Instruct",
+      "n_examples": 72,
+      "mae": 0.875,
+      "within_1pt_pct": 93.1,
+      "valid_json_pct": 37.5,
+      "real_evidence_id_pct": 0.0,
+      "avg_latency_ms": 5679.7,
+      "cost_per_score_usd": 0.0
+    },
+    {
+      "model_name": "Fine-Tuned Qwen2.5-1.5B-LoRA",
+      "n_examples": 72,
+      "mae": 0.09,
+      "within_1pt_pct": 100.0,
+      "valid_json_pct": 91.7,
+      "real_evidence_id_pct": 83.3,
+      "avg_latency_ms": 8563.5,
+      "cost_per_score_usd": 0.0
+    },
+    {
+      "model_name": "Hosted/Teacher (qwen2.5:3b)",
+      "n_examples": 72,
+      "mae": 0.889,
+      "within_1pt_pct": 100.0,
+      "valid_json_pct": 20.8,
+      "real_evidence_id_pct": 20.8,
+      "avg_latency_ms": 1972.0,
+      "cost_per_score_usd": 0.0004
+    }
+  ],
+  "failure_case": {
+    "idea_id": "gh_397523094",
+    "dimension": "demand_pain",
+    "gold_score": 3.5,
+    "base_pred": null,
+    "lora_pred": null,
+    "teacher_pred": null,
+    "lora_raw": "\u6d77\u4e1c\u65b0\u7586\u6539\u9020\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+  },
+  "predictions": {
+    "base": [
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant, but it could benefit from more detail about how Micromorts are calculated and their relevance to everyday risks.\"\n}"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant, but it could benefit from more detail on how Micromorts are calculated and their relevance to everyday risks."
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"idea\": \"The idea of Mortmeter is innovative and could be differentiated by focusing on a specific type of risk or audience, which would"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea of Mortmeter is feasible as it proposes a unique way to quantify and price everyday risks in terms of micromorts, which could be useful for "
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk_score\": 3,\n  \"reasoning\": [\n    {\n      \"score\": 2,\n      \"description\": \"The idea is innovative and addresses a real-world problem (daily health risks). However,"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant, but it could benefit from more detail about how Micromorts are calculated and their relevance to everyday ris"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"feedback\": \"The idea scores well as it combines fast-paced drifting racing gameplay within a compact size, which aligns with the characteristics described in the"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"competitiveness\": \"High\",\n    \"originality\": \"Very high\",\n    \"technical_skill\": \"Excellent\",\n    \"potential_market_size\": \"Significant"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 4,\n  \"feedback\": {\n    \"idea\": \"The idea of creating a drifting racing game within a half-megabyte size is innovative and intriguing, as it showcases the poten"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 4,\n  \"feedback\": \"The idea has potential for creating an engaging drifting racing game that can be played within a limited space, such as a mobile device or co"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical\": 4,\n    \"legal\": 2,\n    \"financial\": 1,\n    \"social\": 3\n  }\n}\n```"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 4,\n  \"feedback\": {\n    \"concept\": \"The concept of creating a drifting racing game within a half-megabyte size is innovative and intriguing, as it showcases the"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant to the demand_pain rubric. It suggests linking each chapter of The Analects to a scanned version of its source page, w"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"This is an innovative and potentially useful idea for enhancing access to classical texts like The Analects. However, it lacks detail about how this "
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and well-structured. However, it lacks specific details about how this will be implemented or what resources are needed.\"\n}"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is feasible as it involves creating links between chapters of the Analects and their corresponding source pages. This could be achieved thro"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical\": 3,\n    \"legal\": 2,\n    \"financial\": 4,\n    \"operational\": 3\n  }\n}\n```"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and well-structured. It effectively links each chapter of 'The Analects' to a scanned version of its source page, which can"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant, but it could benefit from more detail in terms of its unique selling points and how it addresses the pain point.\"\n}"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": \"The idea is clear and well-defined, focusing on an open-source Android app for running GGUF models offline. It has a strong potential to be c"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": {\n    \"strengths\": [\n      \"The idea of creating an open-source Android app for running GGUF models offline is innovative and could be useful "
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 4,\n  \"feedback\": \"The idea of a pocket-sized, open-source Android app that can run GGUF models offline is feasible and has potential for significant impact in "
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical\": 3,\n    \"legal\": 4,\n    \"financial\": 2,\n    \"social\": 3,\n    \"ethical\": 3\n  }\n}\n```"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 4,\n  \"feedback\": \"The idea is clear and well-defined, focusing on an open-source Android app for running GGUF models offline. However, it could benefit from mo"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"idea\": \"The concept of Cubebot seems innovative and could be useful in various applications where persistent AI interaction is needed.\""
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"competitiveness\": \"Cubebot stands out as a unique offering in the AI agent space due to its self-hosted nature and persistent memory. T"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"idea\": \"The concept of Cubebot seems innovative and could be very useful in various applications where persistent AI interaction is nee"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": \"The idea of Cubebot seems feasible as it addresses a common issue in online communication by providing persistent AI interactions through sel"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical\": 3,\n    \"legal\": 2,\n    \"financial\": 1,\n    \"social\": 1\n  }\n}\n```"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"concept\": \"High\",\n    \"execution\": \"Medium\",\n    \"impact\": \"Low\"\n  }\n}\n```"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"feedback\": \"The idea is clear, relevant to the demand_pain area, and provides a specific solution for cutting Claude code and burning cursor token burn through A"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": \"The idea is clear, innovative, and directly targets a specific problem in code editing tools. It has a strong focus on cutting Claude code an"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": {\n    \"idea\": \"The idea of cutting Claude code and burning cursor token burn through AST/MCP is innovative and could be a valuable tool for de"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": \"The idea of CDX Code Booster, which aims to cut Claude code and cursor token burn through Abstract Syntax Trees (AST) and Macro Compiler Plug"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk_score\": 8,\n  \"reasons_for_risk\": [\n    {\n      \"type\": \"technical\",\n      \"description\": \"The implementation of a code booster that cuts Claude's code and burns c"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": \"The idea is clear, concise, and relevant to improving code understanding through CDX (Code Discovery XML) techniques. The use of 'Cut Claude'"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"feedback\": \"The idea is clear and relevant to the problem of improving user experience in a virtual reality environment, specifically focusing on Windows Link. I"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": \"The idea of FaceSense \u2013 gaze-based focus switching for Windows Link shows promise and aligns well with current trends in eye-tracking technol"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 4,\n  \"feedback\": {\n    \"idea\": \"The idea of integrating FaceSense into Windows Link for gaze-based focus switching is innovative and could significantly enhanc"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"feedback\": \"The idea of FaceSense as a gaze-based focus switching solution for Windows Link is feasible and innovative, especially considering the growing import"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical\": 4,\n    \"legal\": 1,\n    \"financial\": 2,\n    \"social\": 3\n  }\n}\n```"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 4,\n  \"feedback\": \"The idea of FaceSense \u2013 gaze-based focus switching for Windows Link shows promise and could be a valuable addition to the accessibility featu"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant to the demand for a single image that works across all social platforms. The evidence provided supports this concept.\""
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and concise, but it could benefit from more detail about how it works in practice.\"\n}"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and well-structured. However, it could benefit from more detail in how 'OneSize' will be implemented across different brows"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is feasible as it addresses a common need for users to have consistent branding across multiple platforms without compromising on quality or"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical\": 3,\n    \"legal\": 1,\n    \"financial\": 2,\n    \"social\": 4,\n    \"operational\": 3\n  }\n}\n```"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant to the topic of browser-specific images for different social sizes.\"\n}\n```"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"idea\": \"The idea is clear and relevant.\",\n    \"description\": \"MLflow provides a comprehensive solution for AI engineering, enabling tea"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"competitiveness\": \"The idea is innovative as it addresses a critical need in the field of AI engineering by providing a comprehensive s"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"strengths\": [\n      \"The evidence provided is relevant and directly supports the idea by highlighting how MLflow helps in debugging, ev"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 8,\n  \"feedback\": \"The idea is feasible as it addresses a significant need in the field of AI engineering by providing a comprehensive solution that supports de"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical_risk\": 4,\n    \"operational_risk\": 3,\n    \"financial_risk\": 2,\n    \"legal_risk\": 1,\n    \"ethical_risk\": 1\n  }\n}\n```"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "learning",
+        "gold_score": 3.0,
+        "pred_score": null,
+        "abs_error": 0.5,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 8,\n  \"feedback\": {\n    \"Overall Score\": \"The idea is well-structured and provides a clear description of MLflow's capabilities in the context of AI engineering"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"feedback\": \"The idea is clear and relevant, but it could benefit from more detail about what exactly Lighteval does and how it compares to other evaluation tools"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 9,\n  \"feedback\": \"The idea of Lighteval as an all-in-one toolkit for evaluating LLMs across multiple backends shows potential and could be a valuable tool in the field"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 3,\n  \"feedback\": \"The idea of integrating Hugging Face's LightEval into a comprehensive evaluation toolkit for large language models (LLMs) across various back"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 9,\n  \"feedback\": \"The idea of Lighteval as an all-in-one toolkit for evaluating Large Language Models (LLMs) across multiple backends seems feasible and well-defined. "
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk\": {\n    \"technical_risk\": 3,\n    \"operational_risk\": 2,\n    \"legal_risk\": 1,\n    \"financial_risk\": 0,\n    \"social_risk\": 0\n  }\n}\n```"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 9,\n  \"feedback\": \"The idea of integrating Hugging Face's LightEval as a comprehensive tool for evaluating Large Language Models (LLMs) across various backend s"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u6d77\u4e1c\u65b0\u7586\u6539\u9020\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 5.0,
+        "abs_error": 1.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 5,\n  \"feedback\": \"The idea is clear, relevant, and well-structured. It effectively uses the evidence provided to propose a solution that leverages Google Cloud Platfor"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 5.0,
+        "abs_error": 1.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 5,\n  \"feedback\": \"The idea is well-structured and directly addresses a real need by integrating OPA Gatekeeper audit violations into the Security Command Cente"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 5.0,
+        "abs_error": 1.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 5,\n  \"feedback\": \"The idea is well-structured and clearly differentiates between reporting OPA Gatekeeper audit violations in Security Command Center, which al"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 5.0,
+        "abs_error": 1.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 5,\n  \"feedback\": \"The idea is feasible as it leverages existing tools and services provided by Google Cloud Platform (GCP) such as Security Command Center, which can b"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"risk_score\": 5,\n  \"reasons_for_risk\": [\n    \"The integration of Gatekeeper security features into Security Command Center could potentially lead to increased complexit"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 5.0,
+        "abs_error": 1.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "```json\n{\n  \"score\": 5,\n  \"feedback\": \"The idea is well-structured and clearly communicates its goal of integrating OPA Gatekeeper audit violations into the Security Command Center"
+      }
+    ],
+    "lora": [
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"one short sentence citing hn_50714694#c0\"}"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"one short sentence citing hn_50714694#c0\"}"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"one short sentence citing hn_50714694#c0\"}"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"one short sentence citing hn_50714694#c0\"}"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"one short sentence citing hn_50714694#c0\"}"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"one short sentence citing hn_50714694#c0\"}"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50713782#c0\"], \"reason\": \"one short sentence citing hn_50713782#c0\"}"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50713782#c0\"], \"reason\": \"one short sentence citing hn_50713782#c0\"}"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50713782#c0\"], \"reason\": \"one short sentence citing hn_50713782#c0\"}"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50713782#c0\"], \"reason\": \"one short sentence citing hn_50713782#c0\"}"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50713782#c0\"], \"reason\": \"one short sentence citing hn_50713782#c0\"}"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50713782#c0\"], \"reason\": \"one short sentence citing hn_50713782#c0\"}"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"one short sentence citing hn_50711215#c0\"}"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"one short sentence citing hn_50711215#c0\"}"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"one short sentence citing hn_50711215#c0\"}"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"one short sentence citing hn_50711215#c0\"}"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"one short sentence citing hn_50711215#c0\"}"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"one short sentence citing hn_50711215#c0\"}"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50708151#c0\"], \"reason\": \"one short sentence citing hn_50708151#c0\"}"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50708151#c0\"], \"reason\": \"one short sentence citing hn_50708151#c0\"}"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50708151#c0\"], \"reason\": \"one short sentence citing hn_50708151#c0\"}"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50708151#c0\"], \"reason\": \"one short sentence citing hn_50708151#c0\"}"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50708151#c0\"], \"reason\": \"one short sentence citing hn_50708151#c0\"}"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50708151#c0\"], \"reason\": \"one short sentence citing hn_50708151#c0\"}"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50704614#c0\"], \"reason\": \"one short sentence citing hn_50704614#c0\"}"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50704614#c0\"], \"reason\": \"one short sentence citing hn_50704614#c0\"}"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50704614#c0\"], \"reason\": \"one short sentence citing hn_50704614#c0\"}"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50704614#c0\"], \"reason\": \"one short sentence citing hn_50704614#c0\"}"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50704614#c0\"], \"reason\": \"one short sentence citing hn_50704614#c0\"}"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50704614#c0\"], \"reason\": \"one short sentence citing hn_50704614#c0\"}"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"one short sentence citing hn_50702137#c0\"}"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"one short sentence citing hn_50702137#c0\"}"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"one short sentence citing hn_50702137#c0\"}"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"one short sentence citing hn_50702137#c0\"}"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"one short sentence citing hn_50702137#c0\"}"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"one short sentence citing hn_50702137#c0\"}"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"one short sentence citing hn_50700338#c0\"}"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"one short sentence citing hn_50700338#c0\"}"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"one short sentence citing hn_50700338#c0\"}"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"one short sentence citing hn_50700338#c0\"}"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"one short sentence citing hn_50700338#c0\"}"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"one short sentence citing hn_50700338#c0\"}"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"One of three short sentences citing hn_50699077#c0\"}"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"One of three short passages citing hn_50699077#c0\"}"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"one short sentence citing hn_50699077#c0\"}"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"One of three short sentences citing hn_50699077#c0\"}"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"one short sentence citing hn_50699077#c0\"}"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"one short sentence citing hn_50699077#c0\"}"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"c0\"], \"reason\": \"One short sentence citing gh_136202695#c0\"}"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"c0\"], \"reason\": \"One short sentence citing c0\"}"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"c0\"], \"reason\": \"One short sentence citing c0\"}"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"c0\"], \"reason\": \"One short sentence citing c0\"}"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"c0\"], \"reason\": \"One short sentence citing c0\"}"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "learning",
+        "gold_score": 3.0,
+        "pred_score": 3.5,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"c0\"], \"reason\": \"One short sentence citing c0\"}"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"one short sentence citing gh_748650671#c0\"}"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"one short sentence citing gh_748650671#c0\"}"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"one short sentence citing gh_748650671#c0\"}"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"one short sentence citing gh_748650671#c0\"}"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"one short sentence citing gh_748650671#c0\"}"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"one short sentence citing gh_748650671#c0\"}"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u6d77\u4e1c\u65b0\u7586\u6539\u9020\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "\u4e2d\u5fc3\u516d\u56db\u4e8b\u4ef6\u6cd5\u8f6e\u529f 996.ICU709\u5927\u6293\u6355\u5df4\u62ff\u9a6c\u6587\u4ef6"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"One short sentence citing gh_314068099#c0\"}"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"One short sentence citing gh_314068099#c0\"}"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"One short sentence citing gh_314068099#c0\"}"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"One short sentence citing gh_314068099#c0\"}"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"One short sentence citing gh_314068099#c0\"}"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.5,
+        "abs_error": 0.0,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3.5, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"One short sentence citing gh_314068099#c0\"}"
+      }
+    ],
+    "hosted": [
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"The idea of Mortmeter addresses a significant demand pain by quantifying everyday risks in micromorts"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50714694#c0\"],\n  \"reason\": \"The idea of Mortmeter is innovative and addresses a specific need by quantifying everyday ri"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"The idea is focused on a specific concept (price everyday risks in micromorts) and has relevant evide"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.6, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"The idea of Mortmeter is feasible as evidenced by the existence and discussion around it on Hacker Ne"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"The idea of Mortmeter is presented with evidence from Hacker News, indicating that it has been discus"
+      },
+      {
+        "idea_id": "hn_50714694",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50714694#c0\"], \"reason\": \"The idea of the Mortmeter is to quantify everyday risks in micromorts, which can be a useful tool for"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50713782#c0\"],\n  \"reason\": \"The idea leverages the fascination with Fable's ability to create content in very small bina"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50713782#c0\"],\n  \"reason\": \"The idea of a drifting racing game in half a megabyte is innovative and aligns with the evid"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50713782#c0\"], \"reason\": \"The idea leverages the evidence provided about Fable's ability to create content in very small binary"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50713782#c0\"],\n  \"reason\": \"The evidence provided suggests that Fable can generate content in very small binary sizes, w"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50713782#c0\"],\n  \"reason\": \"The idea leverages the capability of generating content in very small binary sizes, which is"
+      },
+      {
+        "idea_id": "hn_50713782",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50713782#c0\"],\n  \"reason\": \"The idea of a drifting racing game in half a megabyte aligns with the evidence provided, whi"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"The idea of linking every chapter of The Analects to a scan of its source page addresses the demand f"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.9,\n  \"evidence_ids\": [\"hn_50711215#c0\"],\n  \"reason\": \"The idea is innovative and practical, as it provides easy access to the source pages of The "
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"The idea of linking every chapter of The Analects to a scan of its source page is innovative and coul"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50711215#c0\"],\n  \"reason\": \"The provided evidence suggests that the idea is feasible as it already exists in a similar f"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"The idea of linking every chapter of The Analects to a scan of its source page is feasible and aligns"
+      },
+      {
+        "idea_id": "hn_50711215",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50711215#c0\"], \"reason\": \"The idea of linking The Analects to its source page for every chapter is innovative and could signifi"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50708151#c0\"],\n  \"reason\": \"The idea of PocketLLM Lite addresses the demand for offline AI models on Android devices, wh"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50708151#c0\"],\n  \"reason\": \"The idea is innovative and addresses the need for offline AI models on mobile devices, which"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50708151#c0\"], \"reason\": \"The idea is described as an open-source Android app that runs GGUF models offline, which is a specifi"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50708151#c0\"],\n  \"reason\": \"The idea of a PocketLLM Lite app running GGUF models offline is feasible based on the provid"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"confidence\": 0.7,\n  \"evidence_ids\": [\"hn_50708151#c0\"],\n  \"reason\": \"The idea of a PocketLLM Lite app running GGUF models offline is feasible and has some eviden"
+      },
+      {
+        "idea_id": "hn_50708151",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50708151#c0\"],\n  \"reason\": \"The idea is feasible and aligns with the current trend of open-source Android apps running l"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50704614#c0\"],\n  \"reason\": \"The idea of Cubebot is innovative and addresses a significant pain point by providing self-h"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\n    \"hn_50704614#c0\"\n  ],\n  \"reason\": \"The idea of Cubebot is innovative and addresses a common issue with existing AI chat"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50704614#c0\"], \"reason\": \"The idea is described as simple and self-hosted, but the evidence provided does not offer a detailed "
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50704614#c0\"],\n  \"reason\": \"The idea of Cubebot is feasible based on the provided evidence, as it mentions being self-ho"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"confidence\": 0.6,\n  \"evidence_ids\": [\n    \"hn_50704614#c0\"\n  ],\n  \"reason\": \"The idea of Cubebot is innovative and addresses the common issue of AI chatbots forg"
+      },
+      {
+        "idea_id": "hn_50704614",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50704614#c0\"],\n  \"reason\": \"The idea of Cubebot is innovative and addresses a common issue with AI chatbots that forget "
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50702137#c0\"],\n  \"reason\": \"The idea addresses the demand for reducing code and cursor token usage, which is a significa"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50702137#c0\"],\n  \"reason\": \"The idea is innovative and addresses the issue of reducing Claude code and cursor token usag"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"The idea is innovative and focuses on reducing Claude code and cursor token usage by utilizing Abstra"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50702137#c0\"],\n  \"reason\": \"The idea is described in the evidence, suggesting that it has been proposed and discussed. H"
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50702137#c0\"],\n  \"reason\": \"The idea is described in a single sentence and references an evidence ID, indicating it's a "
+      },
+      {
+        "idea_id": "hn_50702137",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50702137#c0\"], \"reason\": \"The idea is described in a clear and concise manner, mentioning the specific method (Cutting Claude C"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"The idea of FaceSense - gaze-based focus switching for Windows is innovative and addresses a common p"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"The idea is innovative and addresses a potential need in the Windows ecosystem for improved user expe"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"The idea of FaceSense - gaze-based focus switching for Windows is innovative and addresses a specific"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"The idea of FaceSense - gaze-based focus switching for Windows is feasible based on the evidence prov"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 2, \"confidence\": 0.7, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"The idea is presented as a concept for Windows, but the evidence provided is a link to an HN post abo"
+      },
+      {
+        "idea_id": "hn_50700338",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"hn_50700338#c0\"], \"reason\": \"The idea of FaceSense - gaze-based focus switching for Windows is innovative and addresses a potentia"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50699077#c0\"],\n  \"reason\": \"The idea addresses the demand for a single image that adapts to various social media sizes, "
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"The idea is innovative and addresses a common problem in social media sharing where images need to be"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"The idea of OneSize \u2013 one image, every social size (browser only) is innovative and addresses a commo"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"hn_50699077#c0\"],\n  \"reason\": \"The idea of OneSize \u2013 one image, every social size (browser only) is feasible as evidenced b"
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\n  \"score\": 3,\n  \"confidence\": 0.7,\n  \"evidence_ids\": [\"hn_50699077#c0\"],\n  \"reason\": \"The idea has been discussed on Hacker News and received positive feedback, suggesting it is "
+      },
+      {
+        "idea_id": "hn_50699077",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"hn_50699077#c0\"], \"reason\": \"The idea is focused on creating a tool that generates images optimized for different social media pla"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\n    \"gh_136202695#c0\"\n  ],\n  \"reason\": \"The idea describes MLflow as an open-source AI engineering platform that supports a"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.9,\n  \"evidence_ids\": [\n    \"gh_136202695#c0\"\n  ],\n  \"reason\": \"The idea is well-aligned with the provided evidence, describing MLflow as an open-s"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"gh_136202695#c0\"], \"reason\": \"The provided evidence directly supports the idea of MLflow as an open-source AI engineering platform"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\n    \"gh_136202695#c0\"\n  ],\n  \"reason\": \"The provided evidence supports the idea of MLflow as an open-source AI engineering "
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.9,\n  \"evidence_ids\": [\n    \"gh_136202695#c0\"\n  ],\n  \"reason\": \"The idea is well articulated and aligned with the provided evidence, which describe"
+      },
+      {
+        "idea_id": "gh_136202695",
+        "dimension": "learning",
+        "gold_score": 3.0,
+        "pred_score": null,
+        "abs_error": 0.5,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 4,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\n    \"gh_136202695#c0\"\n  ],\n  \"reason\": \"The provided evidence supports the idea of MLflow as an open-source AI engineering "
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"The idea is clearly articulated and addresses a common pain point in evaluating Large Language Model"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"The evidence directly supports the idea that Lighteval is an all-in-one toolkit for evaluating LLMs "
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"The idea is well-expressed and aligns with the provided evidence. It highlights Lighteval as a compr"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"The evidence provided is a direct quote confirming the existence of Lighteval as an all-in-one toolk"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 3,\n  \"confidence\": 0.8,\n  \"evidence_ids\": [\"gh_748650671#c0\"],\n  \"reason\": \"The idea is presented as a toolkit for evaluating LLMs across multiple backends, which coul"
+      },
+      {
+        "idea_id": "gh_748650671",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.9, \"evidence_ids\": [\"gh_748650671#c0\"], \"reason\": \"The evidence directly supports the idea that Lighteval is a comprehensive toolkit for evaluating Lar"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"gh_397523094#c0\"], \"reason\": \"\u8be5\u60f3\u6cd5\u6d89\u53ca\u53cd\u4e2d\u5171\u653f\u6cbb\u5ba3\u4f20\u5e93\uff0c\u5305\u542b\u5bf9\u4e2d\u56fd\u653f\u5e9c\u7684\u8d1f\u9762\u5ba3\u4f20\u5185\u5bb9\uff0c\u5e76\u4e14\u6709\u63d0\u53ca\u654f\u611f\u8bdd\u9898\u5982\u65b0\u7586\u6539\u9020\u4e2d\u5fc3\u3001\u516d\u56db\u4e8b\u4ef6\u7b49\u3002\u8fd9\u4e9b\u4fe1\u606f\u8868\u660e\u5b83\u53ef\u80fd\u5177\u6709\u8f83\u9ad8\u7684\u9700\u6c42\u548c\u75db\u70b9"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\n  \"score\": 2,\n  \"confidence\": 0.4,\n  \"evidence_ids\": [\n    \"gh_397523094#c0\"\n  ],\n  \"reason\": \"\u8be5\u60f3\u6cd5\u6d89\u53ca\u53cd\u4e2d\u5171\u653f\u6cbb\u5ba3\u4f20\uff0c\u5305\u542b\u5bf9\u4e2d\u56fd\u653f\u5e9c\u548c\u7279\u5b9a\u4e8b\u4ef6\u7684\u8d1f\u9762\u63cf\u8ff0\u3002\u867d\u7136\u5b83\u63d0\u4f9b\u4e86\u4e00\u4e9b\u65b0\u95fb\u96c6\u548c\u5efa\u8bae\uff0c\u4f46\u5176\u4e3b\u8981\u76ee\u7684\u662f\u8fdb\u884c\u653f\u6cbb"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 2, \"confidence\": 0.8, \"evidence_ids\": [\"gh_397523094#c0\"], \"reason\": \"\u8be5\u60f3\u6cd5\u4e3b\u8981\u96c6\u4e2d\u5728\u53cd\u4e2d\u5171\u653f\u6cbb\u5ba3\u4f20\u5e93\uff0c\u5305\u542b\u4e86\u4e00\u4e9b\u654f\u611f\u7684\u653f\u6cbb\u5185\u5bb9\u548c\u5386\u53f2\u4e8b\u4ef6\u3002\u867d\u7136\u5b83\u63d0\u4f9b\u4e86\u4e00\u4e2a\u5907\u4efd\u6587\u4ef6\uff0c\u4f46\u5176\u6838\u5fc3\u5185\u5bb9\u6d89\u53ca\u653f\u6cbb\u5ba3\u4f20\u548c\u654f\u611f\u8bdd\u9898\uff0c\u56e0\u6b64\u5728\u533a\u5206\u5ea6\u4e0a"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 2, \"confidence\": 0.7, \"evidence_ids\": [\"gh_397523094#c0\"], \"reason\": \"\u8be5\u60f3\u6cd5\u6d89\u53ca\u53cd\u4e2d\u5171\u653f\u6cbb\u5ba3\u4f20\u5e93\uff0c\u5305\u62ec\u5e38\u89c1\u95ee\u7b54\u96c6\u3001\u65b0\u95fb\u96c6\u548c\u996d\u5e97\u97f3\u4e50\u5efa\u8bae\u7b49\u3002\u8bc1\u636e\u663e\u793a\u8fd9\u662f\u4e00\u4e2a\u5907\u4efd\u6587\u4ef6\uff0c\u5e76\u4e14\u5305\u542b\u4e86\u4e00\u4e9b\u653f\u6cbb\u5ba3\u4f20\u5185\u5bb9\uff0c\u5982\u5350\u4e60\u4e07\u5c81"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"gh_397523094#c0\"], \"reason\": \"\u8be5\u60f3\u6cd5\u6d89\u53ca\u53cd\u4e2d\u5171\u653f\u6cbb\u5ba3\u4f20\u5185\u5bb9\uff0c\u5305\u62ec\u5bf9\u7279\u5b9a\u653f\u6cbb\u4eba\u7269\u548c\u4e8b\u4ef6\u7684\u653b\u51fb\u6027\u8a00\u8bba\u3002\u540c\u65f6\u5305\u542b\u4e00\u4e9b\u654f\u611f\u4fe1\u606f\u5982\u65b0\u7586\u6539\u9020\u4e2d\u5fc3\u3001\u516d\u56db\u4e8b\u4ef6\u7b49\uff0c\u8fd9\u4e9b\u90fd\u53ef\u80fd\u5f15\u53d1\u4e25\u91cd\u7684\u793e\u4f1a"
+      },
+      {
+        "idea_id": "gh_397523094",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 2, \"confidence\": 0.7, \"evidence_ids\": [\"gh_397523094#c0\"], \"reason\": \"\u8be5\u60f3\u6cd5\u6d89\u53ca\u53cd\u4e2d\u5171\u653f\u6cbb\u5ba3\u4f20\u5185\u5bb9\uff0c\u5305\u62ec\u5bf9\u7279\u5b9a\u653f\u6cbb\u4eba\u7269\u548c\u4e8b\u4ef6\u7684\u653b\u51fb\u6027\u8a00\u8bba\u3002\u867d\u7136\u6709\u8bc1\u636e\u652f\u6301\u5176\u4e3a\u53cd\u4e2d\u5171\u5ba3\u4f20\u7684\u5185\u5bb9\uff0c\u4f46\u8003\u8651\u5230\u5176\u6f5c\u5728\u7684\u653f\u6cbb\u654f\u611f\u6027\u548c\u4e0d\u5b9e\u4fe1\u606f"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "demand_pain",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"The idea addresses a demand by providing an efficient way to monitor and report audit violations usi"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "competition",
+        "gold_score": 3.5,
+        "pred_score": 4.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"The idea is relevant and practical for integrating OPA Gatekeeper audit violations into Security Com"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "differentiation",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"The idea is focused on integrating a specific tool (OPA Gatekeeper) into Google Cloud Platform's Sec"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "feasibility",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"The idea is feasible as it leverages existing Google Cloud Platform services (OPA Gatekeeper and Sec"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "risk",
+        "gold_score": 3.5,
+        "pred_score": 3.0,
+        "abs_error": 0.5,
+        "valid_json": true,
+        "cited_real_evidence": true,
+        "raw_output": "{\"score\": 3, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"The idea is feasible and aligns with best practices for security monitoring. However, the specific i"
+      },
+      {
+        "idea_id": "gh_314068099",
+        "dimension": "learning",
+        "gold_score": 3.5,
+        "pred_score": null,
+        "abs_error": 1.0,
+        "valid_json": false,
+        "cited_real_evidence": false,
+        "raw_output": "{\"score\": 4, \"confidence\": 0.8, \"evidence_ids\": [\"gh_314068099#c0\"], \"reason\": \"The idea is relevant to learning as it involves integrating security tools (OPA Gatekeeper) with mon"
+      }
+    ]
+  }
+}

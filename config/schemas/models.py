@@ -41,7 +41,7 @@ class IdeaCard(BaseModel):
 class StudentProfile(BaseModel):
     """Student constraints and goals stored in M2."""
 
-    user_id: str
+    user_id: str = "u_demo"
     skills: list[str] = Field(default_factory=list)
     hours_per_week: float = Field(gt=0)
     weeks_available: float = Field(gt=0)
@@ -73,7 +73,7 @@ class DimensionScore(BaseModel):
     score: float = Field(ge=0.0, le=5.0)
     confidence: float = Field(ge=0.0, le=1.0)
     evidence_ids: list[str] = Field(default_factory=list)
-    features: dict[str, Any] = Field(default_factory=dict)
+    features: dict[str, float | int | str | bool] = Field(default_factory=dict)
     reason: str
     rubric_version: str
     model: str
@@ -87,6 +87,7 @@ class DimensionScore(BaseModel):
 class WhatIfSuggestion(BaseModel):
     """Smallest change predicted to flip the verdict to GO."""
 
+    id: str | None = None
     change: str
     dimension: DimensionName | None = None
     target_score: float | None = None
@@ -100,6 +101,7 @@ class SensitivitySummary(BaseModel):
     runs: int
     flipped: int
     flip_reasons: list[str] = Field(default_factory=list)
+    note: str | None = None
 
 
 class GateInputs(BaseModel):
@@ -116,6 +118,7 @@ class VerdictRequest(BaseModel):
     """Input payload for M11 POST /verdict."""
 
     idea_id: str
+    idea_title: str | None = None
     version: int = Field(default=1, ge=1)
     run_id: str
     profile: StudentProfile
@@ -136,12 +139,14 @@ class Verdict(BaseModel):
     """Deterministic verdict output from M11."""
 
     idea_id: str
+    idea_title: str | None = None
     version: int
     run_id: str
     verdict: VerdictLabel
     stability: StabilityLabel
     score: float
     confidence: float
+    reason: str | None = None
     gates: dict[str, GateStatus]
     gate_reasons: dict[str, str] = Field(default_factory=dict)
     weights: dict[DimensionName, float]
@@ -151,6 +156,12 @@ class Verdict(BaseModel):
     what_would_make_go: list[WhatIfSuggestion] = Field(default_factory=list)
     sensitivity: SensitivitySummary
     versions: dict[str, str] = Field(default_factory=dict)
+    evidence: dict[str, EvidenceItem] = Field(default_factory=dict)
+    reasons: list[str] = Field(default_factory=list)
+    missing: list[str] = Field(default_factory=list)
+    cache_hit: bool = False
+    origin: Literal["own", "generated"] = "own"
+    created_at: str | None = None
 
 
 class TraceRecord(BaseModel):
@@ -160,7 +171,7 @@ class TraceRecord(BaseModel):
     step_id: int
     parent_step: int | None = None
     agent: str
-    kind: Literal["tool_call", "llm_call", "decision"]
+    kind: Literal["tool_call", "llm_call", "decision", "agent_step"]
     tool: str | None = None
     input: Any = None
     output: Any = None
