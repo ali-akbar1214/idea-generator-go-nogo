@@ -11,6 +11,8 @@ RUN npm run build && rm -f dist/mockServiceWorker.js
 FROM nginxinc/nginx-unprivileged:1.27.4-alpine3.21
 
 USER root
+# Pull patched Alpine packages (Trivy gate: brotli-libs / libssl3 / libcrypto3 CRITICAL CVEs).
+RUN apk upgrade --no-cache
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY services/ui/nginx/nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY services/ui/docker-entrypoint.sh /docker-entrypoint.sh
