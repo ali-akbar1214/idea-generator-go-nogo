@@ -7,16 +7,18 @@ testpaths = [
   "services/storage/tests",
   "services/agentops/tests",
   "services/gateway/tests",
-  "services/ui/tests",
   "eval/retrieval",
 ]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# services/ui is the React/TypeScript app (linted by ESLint + tsc in the `ui` CI job).
+extend-exclude = ["services/ui"]
 
 [tool.mypy]
 python_version = "3.12"
 strict = true
 mypy_path = "."
 explicit_package_bases = true
+exclude = ["^services/ui/"]
