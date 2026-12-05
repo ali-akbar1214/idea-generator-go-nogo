@@ -13,6 +13,8 @@ for svc in "${SERVICES[@]}"; do
     docker push "${REGISTRY}/${svc}:${TAG}"
   elif command -v minikube >/dev/null 2>&1; then
     minikube image load "${REGISTRY}/${svc}:${TAG}"
+  elif docker ps --format '{{.Names}}' | grep -qx minikube; then
+    docker save "${REGISTRY}/${svc}:${TAG}" | docker exec -i minikube ctr -n k8s.io images import - >/dev/null
   fi
 done
 echo "[push_images] Completed all ${#SERVICES[@]} images for tag ${TAG}."
