@@ -194,7 +194,9 @@ class KnowledgeBase:
 
             bm25 = self._bm25(q_tokens, ch, n_docs)
             v_sim = cosine_sim(q_vec, ch.vec)
-            if bm25 > 0.0 or v_sim >= 0.75:
+            # Require meaningful lexical BM25 (>= 2.0) or high vector similarity so random
+            # 1-word generic overlap does not fabricate evidence for ungrounded queries.
+            if bm25 >= 2.0 or v_sim >= 0.75:
                 candidates.append((idx, bm25, v_sim, ch))
 
         if not candidates:
@@ -206,6 +208,13 @@ class KnowledgeBase:
         bm25_rank = {item[0]: r for r, item in enumerate(by_bm25, start=1)}
         vec_rank = {item[0]: r for r, item in enumerate(by_vec, start=1)}
 
+        # Sort by RRF across all candidates before truncating to top 120 so later platforms
+        # (HN, GitHub) are not starved by insertion order.
+        candidates.sort(
+            key=lambda item: 1.0 / (60.0 + bm25_rank[item[0]]) + 1.0 / (60.0 + vec_rank[item[0]]),
+            reverse=True,
+        )
+
         # Stage 2: Cross-feature Reranker (RRF + exact title/phrase coverage + niche match)
         q_lower = req.query.strip().lower()
         q_set = set(q_tokens)
@@ -214,15 +223,16 @@ class KnowledgeBase:
             rrf = 1.0 / (60.0 + bm25_rank[idx]) + 1.0 / (60.0 + vec_rank[idx])
             coverage = len(q_set & set(ch.tokens)) / max(1, len(q_set))
             title_boost = 0.25 if q_lower in ch.card.name.lower() else 0.0
-            final_score = rrf * 20.0 + 0.35 * coverage + 0.15 * v_sim + title_boost + 0.02 * min(bm25, 10.0)
+            final_score = (
+                rrf * 20.0 + 0.35 * coverage + 0.15 * v_sim + title_boost + 0.02 * min(bm25, 10.0)
+            )
             reranked.append((final_score, ch))
 
         reranked.sort(key=lambda item: item[0], reverse=True)
         seen_cards: set[str] = set()
         results: list[SearchResultItem] = []
-        for score, ch in reranked:
-            if ch.card.id in seen_cards:
-                continue
+
+        def _append_chunk(score: float, ch: _IndexedChunk) -> None:
             seen_cards.add(ch.card.id)
             results.append(
                 SearchResultItem(
@@ -238,8 +248,24 @@ class KnowledgeBase:
                     niche_tags=ch.card.niche_tags,
                 )
             )
+
+        # First pick top hit per distinct matching platform (up to top_k) for multi-platform proof.
+        if req.top_k >= 3:
+            seen_sources: set[str] = set()
+            for score, ch in reranked:
+                if ch.card.id in seen_cards or ch.card.source in seen_sources:
+                    continue
+                seen_sources.add(ch.card.source)
+                _append_chunk(score, ch)
+                if len(results) >= req.top_k:
+                    break
+
+        for score, ch in reranked:
             if len(results) >= req.top_k:
                 break
+            if ch.card.id in seen_cards:
+                continue
+            _append_chunk(score, ch)
 
         return SearchResponse(
             query=req.query,

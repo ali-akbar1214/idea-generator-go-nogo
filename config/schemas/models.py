@@ -101,7 +101,7 @@ class SensitivitySummary(BaseModel):
     runs: int
     flipped: int
     flip_reasons: list[str] = Field(default_factory=list)
-    note: str | None = None
+    note: str = ""
 
 
 class GateInputs(BaseModel):

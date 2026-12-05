@@ -276,7 +276,7 @@ def _call_orchestrator_validate(req: ValidateRunRequest) -> RunState:
     return state.orchestrator.run_validate(req)
 
 
-@app.post("/discover", response_model=RunState)
+@app.post("/discover", response_model=RunState, response_model_exclude_none=True)
 def post_discover(
     req: DiscoverRunRequest,
     authorization: str | None = Header(default=None),
@@ -306,7 +306,7 @@ def post_discover(
     return run
 
 
-@app.post("/validate", response_model=RunState)
+@app.post("/validate", response_model=RunState, response_model_exclude_none=True)
 def post_validate(
     req: ValidateRunRequest,
     authorization: str | None = Header(default=None),
@@ -354,7 +354,7 @@ def post_validate(
     return run
 
 
-@app.get("/runs/{run_id}", response_model=RunState)
+@app.get("/runs/{run_id}", response_model=RunState, response_model_exclude_none=True)
 def get_run(run_id: str) -> RunState:
     run = state.orchestrator.runs.get(run_id)
     if not run:
@@ -362,7 +362,7 @@ def get_run(run_id: str) -> RunState:
     return run
 
 
-@app.get("/runs/{run_id}/trace", response_model=list[TraceRecord])
+@app.get("/runs/{run_id}/trace", response_model=list[TraceRecord], response_model_exclude_none=True)
 def get_run_trace(run_id: str) -> list[TraceRecord]:
     run = state.orchestrator.runs.get(run_id)
     if run and run.traces:
@@ -481,7 +481,7 @@ def get_run_events(run_id: str) -> StreamingResponse:
     return StreamingResponse(event_stream(), media_type="text/event-stream")
 
 
-@app.post("/runs/{run_id}/answer", response_model=RunState)
+@app.post("/runs/{run_id}/answer", response_model=RunState, response_model_exclude_none=True)
 def post_answer(
     run_id: str,
     req: AnswerRequest,
@@ -509,7 +509,7 @@ def post_answer(
     return run
 
 
-@app.post("/runs/{run_id}/approve", response_model=RunState)
+@app.post("/runs/{run_id}/approve", response_model=RunState, response_model_exclude_none=True)
 def post_approve(
     run_id: str,
     req: ApproveRequest,
@@ -534,7 +534,7 @@ def post_approve(
     return resumed
 
 
-@app.post("/ideas/{idea_id}/challenge", response_model=ChallengeResponse)
+@app.post("/ideas/{idea_id}/challenge", response_model=ChallengeResponse, response_model_exclude_none=True)
 def post_challenge(idea_id: str, req: ChallengeRequest) -> ChallengeResponse:
     base = state.last_requests.get(idea_id)
     if not base:
@@ -580,7 +580,7 @@ def post_challenge(idea_id: str, req: ChallengeRequest) -> ChallengeResponse:
     )
 
 
-@app.post("/ideas/{idea_id}/whatif", response_model=Verdict)
+@app.post("/ideas/{idea_id}/whatif", response_model=Verdict, response_model_exclude_none=True)
 def post_whatif(idea_id: str, req: WhatIfInput) -> Verdict:
     base = state.last_requests.get(idea_id)
     if not base:
@@ -646,7 +646,7 @@ def list_ideas(
     return summaries
 
 
-@app.get("/ideas/{idea_id}/versions", response_model=list[Verdict])
+@app.get("/ideas/{idea_id}/versions", response_model=list[Verdict], response_model_exclude_none=True)
 def get_versions(idea_id: str) -> list[Verdict]:
     return state.repo.get_idea_versions(idea_id)
 
@@ -667,7 +667,7 @@ def compare_ideas(
     return {"idea_a": pick_a.model_dump(), "idea_b": pick_b.model_dump()}
 
 
-@app.get("/drift", response_model=DriftReport)
+@app.get("/drift", response_model=DriftReport, response_model_exclude_none=True)
 def get_drift() -> DriftReport:
     kb_stats = state.kb.stats()
     dist = dict(state.agentops.verdict_counts) or {"GO": 2, "PIVOT": 3, "NO-GO": 2}
