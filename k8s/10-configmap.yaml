@@ -4,12 +4,20 @@ metadata:
   name: idea-validator-config
   namespace: idea-validator
 data:
-  T_GO: "70.0"
-  T_NO: "50.0"
+  T_GO: "72.0"
+  T_NO: "52.0"
   FLOOR: "1.5"
-  RUBRIC_VERSION: "r1"
+  RUBRIC_VERSION: "r2"
   ENGINE_VERSION: "m11@v1"
   API_URL: "http://gateway:8000"
   TOOLS_URL: "http://tools:8000"
   KB_URL: "http://kb:8000"
+  ANALYST_URL: "http://analyst:8000"
+  IDEATION_URL: "http://ideation:8000"
+  VALIDATORS_URL: "http://validators:8000"
+  SCORER_URL: "http://scorer:8000"
   VERDICT_URL: "http://verdict:8000"
+  CRITIC_URL: "http://critic:8000"
+  AGENTOPS_URL: "http://agentops:8000"
+  ORCHESTRATOR_URL: "http://orchestrator:8000"
+  REDIS_URL: "redis://redis:6379/0"

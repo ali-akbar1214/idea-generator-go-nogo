@@ -1,5 +1,5 @@
 dimension: learning
-version: 1
+version: 2
 scale: 0-5
 anchors:
   5: "Directly teaches target skills and produces a strong CV/portfolio artifact."
@@ -11,7 +11,15 @@ anchors:
 features: [new_skills_count, interest_overlap, portfolio_artifact_potential]
 output_schema: score, confidence, evidence_ids, reason
 examples:
-  - input: "Teaches K8s, RAG, and LoRA fine-tuning matching student goals."
-    expected: { score: 5, evidence_ids: ["card_050#c0"] }
-  - input: "Simple static CRUD form with no new skills."
-    expected: { score: 1, evidence_ids: ["card_051#c0"] }
+  - input: "Covers Kubernetes, hybrid RAG, LoRA fine-tuning, and CI/CD end to end."
+    expected: { score: 5, evidence_ids: ["gh_6001#c0"] }
+  - input: "Builds distributed FastAPI microservices with Postgres and Redis."
+    expected: { score: 4, evidence_ids: ["gh_6002#c0"] }
+  - input: "Standard React + REST dashboard with basic Docker setup."
+    expected: { score: 3, evidence_ids: ["gh_6003#c0"] }
+  - input: "Mostly manual CSS/content entry with minimal backend logic."
+    expected: { score: 2, evidence_ids: ["gh_6004#c0"] }
+  - input: "Thin wrapper around a single API endpoint with no tests."
+    expected: { score: 1, evidence_ids: ["gh_6005#c0"] }
+  - input: "No-code template copy unrelated to student's engineering skills."
+    expected: { score: 0, evidence_ids: ["yc_0880#c0"] }

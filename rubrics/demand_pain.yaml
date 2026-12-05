@@ -1,5 +1,5 @@
 dimension: demand_pain
-version: 1
+version: 2
 scale: 0-5
 anchors:
   5: "Five or more independent sources on 2+ platforms show the same recurring problem, with growth in the last 6 months."
@@ -11,7 +11,15 @@ anchors:
 features: [n_sources, n_platforms, complaint_count, trend_growth]
 output_schema: score, confidence, evidence_ids, reason
 examples:
-  - input: "5 HN/Reddit threads complaining about slow CI log triage."
-    expected: { score: 5, evidence_ids: ["card_001#c0", "card_002#c1"] }
-  - input: "No user complaints found."
+  - input: "6 HN and GitHub threads from the past 3 months report flaky CI log triage taking hours."
+    expected: { score: 5, evidence_ids: ["hn_42001#c0", "gh_1029#c0"] }
+  - input: "4 independent posts across Reddit and HN describe recurring pain reconciling multi-currency invoices."
+    expected: { score: 4, evidence_ids: ["rd_991#c0", "hn_41002#c0"] }
+  - input: "3 GitHub discussions mention slow Docker layer rebuilds, flat trend over 12 months."
+    expected: { score: 3, evidence_ids: ["gh_2041#c0", "gh_2099#c0"] }
+  - input: "2 brief comments mention wishing for dark mode in a niche CLI."
+    expected: { score: 2, evidence_ids: ["hn_39011#c0"] }
+  - input: "1 archived thread from 3 years ago mentions minor config friction."
+    expected: { score: 1, evidence_ids: ["hn_12004#c0"] }
+  - input: "Zero retrieved cards mention this problem."
     expected: { score: 0, evidence_ids: [] }

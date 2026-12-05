@@ -1,5 +1,5 @@
 dimension: differentiation
-version: 1
+version: 2
 scale: 0-5
 anchors:
   5: "Clear, validated gap that no existing product addresses."
@@ -11,7 +11,15 @@ anchors:
 features: [missing_feature_count, gap_evidence_count, overlap_similarity]
 output_schema: score, confidence, evidence_ids, reason
 examples:
-  - input: "Existing tools lack offline-first local K8s support requested in 4 issues."
-    expected: { score: 4, evidence_ids: ["card_020#c1"] }
-  - input: "Identical to existing SaaS."
-    expected: { score: 0, evidence_ids: ["card_021#c0"] }
+  - input: "Solves offline eBPF NetworkPolicy verification requested across 5 unanswered issues."
+    expected: { score: 5, evidence_ids: ["gh_5012#c0", "hn_42110#c0"] }
+  - input: "Targets solo CS students with free local CPU GGUF rubrics instead of enterprise cloud."
+    expected: { score: 4, evidence_ids: ["hn_41890#c0"] }
+  - input: "Adds native GitHub Actions PR gate integration missing in standalone CLI."
+    expected: { score: 3, evidence_ids: ["gh_4401#c0"] }
+  - input: "Cheaper monthly tier of an existing SaaS dashboard."
+    expected: { score: 2, evidence_ids: ["yc_0550#c0"] }
+  - input: "Same features as Notion template with a different color theme."
+    expected: { score: 1, evidence_ids: ["rd_812#c0"] }
+  - input: "1:1 clone of Trello for general kanban boards."
+    expected: { score: 0, evidence_ids: ["yc_0012#c0"] }
