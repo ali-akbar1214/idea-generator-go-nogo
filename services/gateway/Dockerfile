@@ -8,6 +8,7 @@ RUN useradd -m app
 WORKDIR /app
 COPY --from=build /install /usr/local
 COPY config/ ./config/
+COPY data/ ./data/
 COPY jobs/ ./jobs/
 COPY services/ ./services/
 USER app
