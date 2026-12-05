@@ -16,7 +16,7 @@ pipeline {
         }
         stage('Push') {
             steps {
-                sh "./scripts/push_images.sh ${TAG}"
+                sh "bash ./scripts/push_images.sh ${TAG}"
             }
         }
         stage('Deploy') {
@@ -26,13 +26,13 @@ pipeline {
         }
         stage('Smoke') {
             steps {
-                sh "./scripts/smoke_test.sh"
+                sh "bash ./scripts/smoke_test.sh"
             }
         }
         stage('Eval') {
             when { triggeredBy 'TimerTrigger' }
             steps {
-                sh "kubectl apply -f k8s/eval-job.yaml -n idea-validator && ./scripts/check_eval.sh"
+                sh "kubectl apply -f k8s/eval-job.yaml -n idea-validator && bash ./scripts/check_eval.sh"
             }
         }
     }
