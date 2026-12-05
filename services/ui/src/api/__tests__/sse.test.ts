@@ -1,16 +1,26 @@
-import { waitFor } from "@testing-library/react";
+// @vitest-environment node
+// jsdom replaces AbortController/AbortSignal with its own classes, but the Node (undici)
+// fetch that MSW intercepts rejects foreign signals ("Expected signal to be an instance of
+// AbortSignal"), so every SSE connect threw. This stream test needs no DOM, so it runs in
+// the node environment with an absolute API base URL instead.
 import { HttpResponse, http } from "msw";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { resetMockStore } from "../../mocks/scenarios";
 import { server } from "../../mocks/server";
 import { subscribeRunEvents, type StreamConnectionMode } from "../sse";
 
-beforeAll(() => server.listen({ onUnhandledRequest: "error" }));
+beforeAll(() => {
+  vi.stubGlobal("window", { __CONFIG__: { API_BASE_URL: "http://localhost" } });
+  server.listen({ onUnhandledRequest: "error" });
+});
 afterEach(() => {
   server.resetHandlers();
   resetMockStore();
 });
-afterAll(() => server.close());
+afterAll(() => {
+  server.close();
+  vi.unstubAllGlobals();
+});
 
 function streamFromStrings(chunks: string[]): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
@@ -91,7 +101,7 @@ describe("subscribeRunEvents", () => {
       { maxReconnects: 2, backoffMs: [10, 10] },
     );
 
-    await waitFor(() => {
+    await vi.waitFor(() => {
       expect(receivedIds).toEqual(["evt_1", "evt_2"]);
     });
 
@@ -119,7 +129,7 @@ describe("subscribeRunEvents", () => {
       { maxReconnects: 1, backoffMs: [10], pollIntervalMs: 10 },
     );
 
-    await waitFor(() => {
+    await vi.waitFor(() => {
       expect(onPollState).toHaveBeenCalledTimes(1);
     });
 
