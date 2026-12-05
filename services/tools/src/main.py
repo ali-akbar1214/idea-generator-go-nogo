@@ -13,11 +13,13 @@ from pydantic import BaseModel, Field
 
 ALLOWED_DOMAINS: set[str] = {
     "hacker-news.firebaseio.com",
+    "hn.algolia.com",
     "api.github.com",
     "www.reddit.com",
     "oauth.reddit.com",
     "api.producthunt.com",
     "www.ycombinator.com",
+    "yc-oss.github.io",
 }
 
 INJECTION_PATTERNS: list[re.Pattern[str]] = [
