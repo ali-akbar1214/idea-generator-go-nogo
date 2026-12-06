@@ -111,7 +111,7 @@ export function DimensionRows({
                     <span className="text-ink-muted"> / 5</span>
                   </span>
                   <span className="text-ink-muted">
-                    {Math.round(weightVal * 100)}% wt
+                    {Math.round(weightVal > 1 ? weightVal : weightVal * 100)}% wt
                   </span>
                   <span className="text-ink-muted">
                     {formatPercent(item.confidence)} conf

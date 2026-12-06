@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "idea_id": "yc_58",
+    "dimension": "competition",
+    "draft_score": 4.0,
+    "final_score": 2.0,
+    "note": "competition 4.0->2.0 (funded YC incumbent in category)"
+  },
+  {
+    "idea_id": "yc_111",
+    "dimension": "competition",
+    "draft_score": 4.0,
+    "final_score": 2.0,
+    "note": "competition 4.0->2.0 (funded YC incumbent in category)"
+  },
+  {
+    "idea_id": "yc_223",
+    "dimension": "feasibility",
+    "draft_score": 4.0,
+    "final_score": 2.0,
+    "note": "feasibility 4.0->2.0 (heavy infra/hardware scope for 2 students)"
+  },
+  {
+    "idea_id": "yc_493",
+    "dimension": "competition",
+    "draft_score": 4.0,
+    "final_score": 2.0,
+    "note": "competition 4.0->2.0 (funded YC incumbent in category)"
+  },
+  {
+    "idea_id": "yc_35",
+    "dimension": "feasibility",
+    "draft_score": 2.5,
+    "final_score": 4.5,
+    "note": "feasibility 2.5->4.5 (narrow single-semester software scope)"
+  },
+  {
+    "idea_id": "yc_35",
+    "dimension": "risk",
+    "draft_score": 2.5,
+    "final_score": 4.5,
+    "note": "risk 2.5->4.5 (low-risk developer tooling)"
+  },
+  {
+    "idea_id": "yc_191",
+    "dimension": "feasibility",
+    "draft_score": 2.5,
+    "final_score": 4.5,
+    "note": "feasibility 2.5->4.5 (narrow single-semester software scope)"
+  },
+  {
+    "idea_id": "yc_191",
+    "dimension": "risk",
+    "draft_score": 2.0,
+    "final_score": 4.5,
+    "note": "risk 2.0->4.5 (low-risk developer tooling)"
+  },
+  {
+    "idea_id": "hn_50750825",
+    "dimension": "feasibility",
+    "draft_score": 2.5,
+    "final_score": 4.5,
+    "note": "feasibility 2.5->4.5 (narrow single-semester software scope)"
+  },
+  {
+    "idea_id": "hn_50750825",
+    "dimension": "risk",
+    "draft_score": 2.5,
+    "final_score": 4.5,
+    "note": "risk 2.5->4.5 (low-risk developer tooling)"
+  }
+]

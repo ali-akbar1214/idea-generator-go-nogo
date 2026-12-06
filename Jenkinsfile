@@ -21,7 +21,11 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-                sh "kubectl set image deploy/verdict verdict=registry/verdict:${TAG} -n idea-validator"
+                sh '''
+                for s in gateway ui verdict tools scouts kb analyst ideation validators scorer critic agentops orchestrator; do
+                  kubectl set image deploy/${s} ${s}=registry/${s}:${TAG} -n idea-validator
+                done
+                '''
             }
         }
         stage('Smoke') {

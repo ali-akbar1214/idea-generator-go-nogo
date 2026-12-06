@@ -24,7 +24,7 @@ def train_lora(
     batch_size: int = 8,
     lr: float = 2e-4,
     lora_r: int = 16,
-    max_length: int = 240,
+    max_length: int = 320,
 ) -> dict[str, Any]:
     os.environ.setdefault("USE_HUB_KERNELS", "0")
     import torch  # type: ignore[import-not-found]
