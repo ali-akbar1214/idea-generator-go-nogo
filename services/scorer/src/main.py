@@ -75,7 +75,7 @@ def _local_lora_infer(req: ScoreRequest) -> str:
     if req.simulate_invalid_json:
         return "{bad json"
 
-    model_name = os.getenv("SCORER_MODEL_NAME", "scorer-lora@v2")
+    model_name = os.getenv("SCORER_MODEL_NAME", "rubric-heuristic@v1")
     llm_raw = _ollama_score(req, model_name)
     if llm_raw is not None:
         return llm_raw

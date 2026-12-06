@@ -1,0 +1,30 @@
+{
+  "corpus_cards": 1844,
+  "vector_note": "Sublinear TF hashed cosine similarity (384-d deterministic bag-of-ngrams), not learned neural embeddings.",
+  "modes": [
+    {
+      "mode": "vector_only",
+      "recall_at_5": 0.95,
+      "hits": 19,
+      "total_queries": 20,
+      "mrr_at_5": 0.812,
+      "avg_latency_ms": 54.2
+    },
+    {
+      "mode": "keyword_only",
+      "recall_at_5": 1.0,
+      "hits": 20,
+      "total_queries": 20,
+      "mrr_at_5": 0.975,
+      "avg_latency_ms": 3.61
+    },
+    {
+      "mode": "hybrid",
+      "recall_at_5": 1.0,
+      "hits": 20,
+      "total_queries": 20,
+      "mrr_at_5": 1.0,
+      "avg_latency_ms": 50.13
+    }
+  ]
+}

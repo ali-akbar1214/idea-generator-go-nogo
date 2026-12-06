@@ -534,9 +534,53 @@ def post_approve(
     return resumed
 
 
+def _resolve_base_request(idea_id: str) -> VerdictRequest | None:
+    """Return cached VerdictRequest or reconstruct it from persisted repo history."""
+    base = state.last_requests.get(idea_id)
+    if base is not None:
+        return base
+    versions = state.repo.get_idea_versions(idea_id)
+    if not versions:
+        return None
+    latest = versions[-1]
+    ev_list = list(latest.evidence.values())
+    platforms = {ev.source for ev in ev_list if ev.source}
+    matching = [row for row in state.repo.list_ideas() if row.get("idea_id") == idea_id]
+    user_id = str(matching[0].get("user_id") or "u_default") if matching else "u_default"
+    saved_prof, _ = state.repo.get_profile(user_id)
+    prof = saved_prof or StudentProfile(
+        user_id=user_id,
+        skills=["python", "react"],
+        hours_per_week=15.0,
+        weeks_available=12.0,
+        team_size=2,
+        compute="laptop",
+        goal="portfolio",
+    )
+    est_hours = 80.0
+    if latest.scores and "estimated_hours" in latest.scores[0].features:
+        est_hours = float(latest.scores[0].features["estimated_hours"])
+    reconstructed = VerdictRequest(
+        idea_id=idea_id,
+        idea_title=latest.idea_title or idea_id,
+        version=latest.version,
+        run_id=latest.run_id,
+        profile=prof,
+        scores=latest.scores,
+        gate_inputs=GateInputs(
+            independent_sources=len(ev_list),
+            distinct_platforms=len(platforms),
+            estimated_hours=est_hours,
+        ),
+        versions=latest.versions,
+    )
+    state.last_requests[idea_id] = reconstructed
+    return reconstructed
+
+
 @app.post("/ideas/{idea_id}/challenge", response_model=ChallengeResponse, response_model_exclude_none=True)
 def post_challenge(idea_id: str, req: ChallengeRequest) -> ChallengeResponse:
-    base = state.last_requests.get(idea_id)
+    base = _resolve_base_request(idea_id)
     if not base:
         raise HTTPException(status_code=404, detail="Idea verdict not found")
     updated_req = base.model_copy(
@@ -582,7 +626,7 @@ def post_challenge(idea_id: str, req: ChallengeRequest) -> ChallengeResponse:
 
 @app.post("/ideas/{idea_id}/whatif", response_model=Verdict, response_model_exclude_none=True)
 def post_whatif(idea_id: str, req: WhatIfInput) -> Verdict:
-    base = state.last_requests.get(idea_id)
+    base = _resolve_base_request(idea_id)
     if not base:
         raise HTTPException(status_code=404, detail="Idea verdict not found")
     overrides = dict(req.overrides)

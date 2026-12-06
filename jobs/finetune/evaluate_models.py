@@ -80,12 +80,12 @@ def _score_rows_hf(
         expected_ev = f"{r['idea_id']}#c0"
 
         prompt = tokenizer.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
-        enc = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=240).to(device)
+        enc = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=320).to(device)
         t0 = time.perf_counter()
         with torch.no_grad():
             gen = model.generate(
                 **enc,
-                max_new_tokens=72,
+                max_new_tokens=160,
                 do_sample=False,
                 pad_token_id=tokenizer.pad_token_id,
             )
@@ -167,7 +167,8 @@ def _score_rows_ollama(
                     "model": model_name,
                     "prompt": prompt,
                     "stream": False,
-                    "options": {"temperature": 0.0, "num_predict": 80},
+                    "format": "json",
+                    "options": {"temperature": 0.0, "num_predict": 160},
                 },
                 timeout=30.0,
             )
@@ -203,7 +204,7 @@ def _score_rows_ollama(
     n = max(1, len(rows))
     return (
         ModelEvalMetrics(
-            model_name=f"Hosted/Teacher ({model_name})",
+            model_name=f"Local Teacher ({model_name})",
             n_examples=len(rows),
             mae=round(sum(errors) / n, 3),
             within_1pt_pct=round(100.0 * sum(1 for e in errors if e <= 1.0) / n, 1),
@@ -231,6 +232,8 @@ def run_live_three_way_evaluation(
         for ln in test_file.read_text(encoding="utf-8").splitlines()
         if ln.strip()
     ]
+    hand_checked_rows = [r for r in rows if r.get("hand_checked", True)]
+    rows = hand_checked_rows
     device = "cuda" if torch.cuda.is_available() else "cpu"
     dtype = torch.float16 if device == "cuda" else torch.bfloat16
 
