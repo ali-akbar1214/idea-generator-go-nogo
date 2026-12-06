@@ -85,7 +85,7 @@ def _score_rows_hf(
         with torch.no_grad():
             gen = model.generate(
                 **enc,
-                max_new_tokens=72,
+                max_new_tokens=160,
                 do_sample=False,
                 pad_token_id=tokenizer.pad_token_id,
             )
@@ -167,7 +167,8 @@ def _score_rows_ollama(
                     "model": model_name,
                     "prompt": prompt,
                     "stream": False,
-                    "options": {"temperature": 0.0, "num_predict": 80},
+                    "format": "json",
+                    "options": {"temperature": 0.0, "num_predict": 160},
                 },
                 timeout=30.0,
             )
