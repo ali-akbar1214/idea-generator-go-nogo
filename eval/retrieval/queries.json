@@ -18,5 +18,10 @@
   {"query": "zero trust firewall vulnerability scanner", "expected_niche": "security"},
   {"query": "rag vector embedding inference evaluation", "expected_niche": "ai-ops"},
   {"query": "flashcard tutor course university learning", "expected_niche": "edtech"},
-  {"query": "shopify checkout merchant retail store", "expected_niche": "ecommerce"}
+  {"query": "shopify checkout merchant retail store", "expected_niche": "ecommerce"},
+  {"query": "kubernets contaner netpol isolaton", "expected_niche": "security"},
+  {"query": "flakky devloper debuggng", "expected_niche": "devtools"},
+  {"query": "invoic billng reconcilaton", "expected_niche": "fintech"},
+  {"query": "automted studnt classrom", "expected_niche": "edtech"},
+  {"query": "CircutHub", "expected_card_id": "yc_5"}
 ]
