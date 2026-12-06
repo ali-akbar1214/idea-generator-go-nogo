@@ -69,7 +69,7 @@ def main() -> None:
     queries = json.loads((Path(__file__).parent / "queries.json").read_text(encoding="utf-8"))
     results = {
         "corpus_cards": kb.stats().total_cards,
-        "vector_note": "Sublinear TF hashed cosine similarity (384-d deterministic bag-of-ngrams), not learned neural embeddings.",
+        "vector_note": "Sublinear TF + char-3gram hashed cosine similarity (512-d deterministic bag-of-ngrams), not learned neural embeddings.",
         "modes": [
             _eval_mode(kb, queries, "vector_only"),
             _eval_mode(kb, queries, "keyword_only"),

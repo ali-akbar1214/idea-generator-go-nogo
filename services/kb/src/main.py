@@ -20,7 +20,7 @@ def tokenize(text: str) -> list[str]:
     return TOKEN_RE.findall(text.lower())
 
 
-def hashed_vector(text: str, dims: int = 256) -> list[float]:
+def hashed_vector(text: str, dims: int = 512) -> list[float]:
     """Sublinear TF + char-3gram dense projection vector for semantic similarity."""
     vec = [0.0] * dims
     counts = Counter(tokenize(text))
@@ -181,6 +181,7 @@ class KnowledgeBase:
         n_docs = max(1, len(self.chunks))
 
         candidates: list[tuple[int, float, float, _IndexedChunk]] = []
+        filtered_pool: list[tuple[int, float, float, _IndexedChunk]] = []
         for idx, ch in enumerate(self.chunks):
             c = ch.card
             if req.source and c.source != req.source:
@@ -194,8 +195,19 @@ class KnowledgeBase:
 
             bm25 = self._bm25(q_tokens, ch, n_docs)
             v_sim = cosine_sim(q_vec, ch.vec)
-            if bm25 > 0.0 or v_sim >= 0.75:
+            filtered_pool.append((idx, bm25, v_sim, ch))
+            if bm25 > 0.0 or v_sim >= 0.35:
                 candidates.append((idx, bm25, v_sim, ch))
+
+        # When exact BM25 finds few/no matches (e.g. typos), admit top char-3gram vector hits >= 0.26
+        if len(candidates) < 5:
+            seen_idx = {item[0] for item in candidates}
+            vec_fallback = sorted(
+                (it for it in filtered_pool if it[0] not in seen_idx and it[2] >= 0.26),
+                key=lambda x: x[2],
+                reverse=True,
+            )[:20]
+            candidates.extend(vec_fallback)
 
         if not candidates:
             return SearchResponse(query=req.query, total_indexed_cards=len(self.cards), results=[])
